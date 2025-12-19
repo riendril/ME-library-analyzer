@@ -1,0 +1,5 @@
+output/visualizations/*
+output/segmentations/*
+__pycache__/
+*.pyc
+.DS_Store

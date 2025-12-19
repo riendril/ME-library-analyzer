@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chord Library Efficiency Analysis: Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background: #f8f9fa;
+            color: #2c3e50;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            border-bottom: 2px solid #95a5a6;
+            padding-bottom: 5px;
+        }
+        h3 {
+            color: #7f8c8d;
+        }
+        .plot-container {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .plot-container img {
+            max-width: 100%;
+            height: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .summary-stats {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .stat-box {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chord Library Efficiency Analysis: Report</h1>
+    <p><strong>Generated:</strong> experiment_report.html</p>
+<h2>Summary Statistics</h2><div class="summary-stats"><div class="stat-grid">
+        <div class="stat-box">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Libraries Evaluated</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Test Corpora</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">16</div>
+            <div class="stat-label">Total Evaluations</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">54.45%</div>
+            <div class="stat-label">Best R% (L_N300_S3 on art_of_war)</div>
+        </div>
+    </div></div><h2>Visualizations</h2><div class="plot-container"><h3>graph1</h3><img src="visualizations/graph1_reduction_violin.svg" alt="graph1"></div><div class="plot-container"><h3>graph2</h3><img src="visualizations/graph2_cv_comparison.svg" alt="graph2"></div><div class="plot-container"><h3>graph3</h3><img src="visualizations/graph3_token_usage.svg" alt="graph3"></div><div class="plot-container"><h3>graph4</h3><img src="visualizations/graph4_token_value_spectrum_semilog.svg" alt="graph4"></div><div class="plot-container"><h3>graph5</h3><img src="visualizations/graph5_token_value_spectrum_loglog.svg" alt="graph5"></div><h2>Baseline Segmentation (No Chords)</h2><table>
+        <tr>
+            <th>Corpus</th>
+            <th>Baseline Segments (Character Count)</th>
+        </tr>
+    
+            <tr>
+                <td>art_of_war</td>
+                <td>61,693</td>
+            </tr>
+        
+            <tr>
+                <td>reddit</td>
+                <td>5,501,378</td>
+            </tr>
+        
+            <tr>
+                <td>scientific</td>
+                <td>117,386</td>
+            </tr>
+        
+            <tr>
+                <td>training</td>
+                <td>6,086,599</td>
+            </tr>
+        </table><h2>Library Size N = 300</h2><table><tr><th>Token Set</th><th>art_of_war</th><th>reddit</th><th>scientific</th><th>training</th></tr><tr><td><strong>S1</strong></td><td>
+                        R: 35.33%<br>
+                        R̄: 0.1178%<br>
+                        Segments: 39,897
+                    </td><td>
+                        R: 34.93%<br>
+                        R̄: 0.1164%<br>
+                        Segments: 3,579,940
+                    </td><td>
+                        R: 31.74%<br>
+                        R̄: 0.1058%<br>
+                        Segments: 80,048
+                    </td><td>
+                        R: 35.02%<br>
+                        R̄: 0.1167%<br>
+                        Segments: 3,954,471
+                    </td></tr><tr><td><strong>S2</strong></td><td>
+                        R: 46.00%<br>
+                        R̄: 0.1533%<br>
+                        Segments: 33,319
+                    </td><td>
+                        R: 43.29%<br>
+                        R̄: 0.1443%<br>
+                        Segments: 3,119,687
+                    </td><td>
+                        R: 38.20%<br>
+                        R̄: 0.1273%<br>
+                        Segments: 72,452
+                    </td><td>
+                        R: 44.46%<br>
+                        R̄: 0.1482%<br>
+                        Segments: 3,380,020
+                    </td></tr><tr><td><strong>S3</strong></td><td>
+                        R: 54.45%<br>
+                        R̄: 0.1815%<br>
+                        Segments: 28,105
+                    </td><td>
+                        R: 51.60%<br>
+                        R̄: 0.1720%<br>
+                        Segments: 2,662,812
+                    </td><td>
+                        R: 47.52%<br>
+                        R̄: 0.1584%<br>
+                        Segments: 61,518
+                    </td><td>
+                        R: 53.97%<br>
+                        R̄: 0.1799%<br>
+                        Segments: 2,801,085
+                    </td></tr><tr><td><strong>SC</strong></td><td>
+                        R: 28.20%<br>
+                        R̄: 0.0940%<br>
+                        Segments: 44,305
+                    </td><td>
+                        R: 29.96%<br>
+                        R̄: 0.0999%<br>
+                        Segments: 3,853,231
+                    </td><td>
+                        R: 18.61%<br>
+                        R̄: 0.0620%<br>
+                        Segments: 95,460
+                    </td><td>
+                        R: 26.71%<br>
+                        R̄: 0.0890%<br>
+                        Segments: 4,460,451
+                    </td></tr></table>
+</body>
+</html>

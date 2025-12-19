@@ -1,0 +1,2797 @@
+Classification of resting-state EEG into high- and
+low-quality segments using Multiple-Instance
+Learning Support Vector Machines
+December 22, 2017
+
+1
+
+Introduction
+
+The prevalence of neurodegenerative diseases such as Alzheimer’s or Parkinson’s, has soared in recent decades. According to [6], Alzheimer’s is the sixth
+leading cause of death in the United States. Furthermore, it causes substantial financial damage, which makes it the third most expensive disease in the
+US. In Europe, the negative economical impact of Alzheimer’s and Parkinson’s is expected to be as high as 357 billion euros [11]. The costs are not
+only due to expensive treatments, but also the long-term care of patients.
+Since no cure exists for most neurodegenerative diseases, medical treatment
+can only reduce the pace by which the severity of a disorder increases.
+Neurodegenerative disorders are characterized by a progressive degradation of brain function. Thus, it is important that treatment starts before
+irreversible damage to the brain tissue has occurred. Early detection of a
+brain disorder is therefore essential for the improvement of treatment outcomes [1]. Detection is important before external symptoms in the form of
+behavioural disruptions become visible. Early detection and treatment not
+only have the potential to have a positive impact on the well-being of the
+patient, they can also considerably reduce the follow-up costs if the aggravation of the disease is decelerated or even halted. One can therefore argue
+that apart from the development of appropriate cures, finding tools for early
+diagnosis of neurodegenerative diseases is a high-priority challenge.
+
+1.1
+
+Electroencephalography
+
+Electroencephalography (EEG) is a method to record electrical brain activity by using electrodes that are placed on the scalp. Quantitative analysis
+of EEG measurements (qEEG) has become a popular tool in neuroscience
+research, and qEEG is also increasingly used in medical examinations. Abnormalities in a subject’s EEG pattern can be used to diagnose various
+
+1
+
+diseases and brain disorders [7]. In contrast to many other widely-used neuroimaging techniques, electroencephalography is non-invasive, easier to use,
+and generally available at a lower cost [1].
+Resting-state EEG is a variant of electroencephalography. During the
+recording process the subject is at rest, and does not engage in any active
+mental work. In many cases, however, resting-state EEG measurements are
+influenced by technical and physiological artefacts that could compromise
+the quality of the analysis. To overcome this limitation, eﬀorts have been
+taken to detect and remove such artefacts from measurements without destroying the informative value of the data. Separating clean signals from
+disturbed ones can be done manually by a trained person or by applying
+an automated process. Manually identifying every bad segment in a multichannel EEG is not only time-consuming, it is also aﬀected by subjectivity.
+In contrast, automatic processes are reproducible and guarantee consistency
+between diﬀerent measurements, thus making it easier to compare datasets
+from diﬀerent sources.
+
+1.2
+
+Goal
+
+In essence, an electroencephalogram is a collection of signals from a set of
+electrodes, referred to as channels of the EEG. A time segment of such a
+measurement can therefore be characterised as a labelled bag of patterns,
+where the label tells if the segment contains artefacts (i.e. segment is of
+low quality) or if all signals are clean (i.e. segment is of high quality).
+Usually, only a subset of those patterns is decisive for the class membership
+of their bag. The problem therefore consists in recovering the hidden pattern
+labels and identifying those that are responsible for the bag classification. A
+formalisation of this type of problem is known as Multiple-Instance Learning.
+In this work, we want to apply supervised classification by using a manually labelled set of resting-state EEG to automatically extract high- and lowquality segments. We will evaluate two diﬀerent Support Vector Machines
+for Multiple-Instance Learning by Andrews, Tsochantaridis and Hofmann [2]
+and test their suitability and performance in EEG classification.
+
+2
+
+Background
+
+Despite the problem of artefact removal, resting-state EEG is a highly popular technique in the field of neurophysiology. As a result, numerous approaches to process EEG measurements have been proposed. Over time,
+both manual and automatic solutions have been developed. As recent evaluations show, fully automated methods, even if they are much faster, still
+cannot outperform the accuracy of visually controlled assessments [7]. Artefacts found in EEG can be classified by their two main causes. Technical
+disturbances can stem from power line noise, from interferences from other
+2
+
+appliances, or from defective measurement equipment (e.g. from a broken
+electrode).
+Physiological artefacts are generally caused by movements, muscle contractions, or eye-blinking [7]. Unfortunately, the ease of use that is associated with EEG, may also be its major drawback. Depending on the patient
+(e.g. children), it may be rather challenging to acquire a sufficient amount
+of clean data [10]. While power line noise can be filtered out by using simple
+signal processing techniques, most other disturbances are more challenging
+to discover and eliminate. The most commonly used tool to uncover artefacts is independent component analysis (ICA) [7] [3]. With ICA, a signal is
+decomposed into a collection of independent sources that all contribute to
+the same signal. Artefacts can then be detected by using statistical methods. As many of the existing approaches produce acceptable results, the
+main goal of this work was not to improve their accuracy but to reformulate
+the problem as a Multiple-Instance Learning task and then investigate to
+what extent algorithms from that domain can be used to solve the problem.
+
+3
+
+3
+
+Methods
+
+In a classical supervised learning setting, the training data consists of labelled samples. In this case, every sample i is described by a single feature
+vector xi ∈ Rd and a label yi ∈ {−1, 1}. There are, however, problems where
+samples consist of a collection of several feature vectors. Depending on the
+classification model, only a subset of the feature vectors in the collection
+may be relevant for the class membership of a certain sample. The problem
+therefore does not only consist in finding a proper decision function, but
+also in inferring the unknown class labels of each feature vector inside the
+collection.
+
+3.1
+
+Multiple-Instance Learning
+
+This problem is known as Multiple-Instance Learning (MIL). Here, the training set consists of labelled bags containing a certain number of feature vectors, called instances. Using the so called standard MIL assumption introduced by Dietterich et al. [4] the problem can be formalized as follows: A
+set of patterns
+xi ∈ Rd , i = 1, · · · , n
+with unknown instance labels
+yi ∈ {−1, 1}
+where xi is a d-dimensional feature vector, is distributed over non-overlapping
+bags
+BI = {xi : i ∈ I}, I ⊆ {1, · · · , n}.
+The bag labels
+YI ∈ {−1, 1}
+are assigned according to the following inheritance rule:
+(
+1
+if ∃i ∈ I : yi = 1
+YI =
+−1 if yi = −1 ∀i ∈ I
+This inheritance rule makes the classification problem asymmetrical, since
+all instance labels in negative bags are known to be negative, whereas the
+labels are unknown for instances in positive bags.
+In this work, we use two MIL algorithms by Andrews, Tsochantaridis and
+Hofmann [2], and compare their results with the naive approach where we
+assign every instance the label of its bag. This method is also called SingleInstance Learning (SIL), since it results in the classical SVM formulation
+with every instance becoming a sample. Here, the MIL inheritance rule
+for the labelling is violated and negative instances in positive bags will be
+assigned to the wrong class. It can nevertheless act as a reference, as we
+expect algorithms that satisfy the MIL constraints to have a higher accuracy
+than this one.
+4
+
+3.2
+
+Data and Feature Extraction
+
+For our evaluation, we used an EEG dataset by Hatz et al. [7]. These
+are generated by recording the response of 256 electrodes over a 12-minute
+period with a sampling rate of 1000 Hz.
+
+3.3
+
+Preprocessing
+
+After recording, our dataset was manually segmented into high- and lowquality sections by a trained person. The labelling of the segments is assumed to respect the following rule:
+(
+1
+if all channels are of high quality
+YI =
+−1 if one or more channels are of low quality
+Prior to the feature generation, technical artefacts like the above mentioned interferences from the electrical power grid were removed using a 50
+Hz notch filter. Moreover, to focus on the neurophysiologically significant
+frequency range, a 1-70 Hz band-pass filter as suggested in [7] was applied.
+The preprocessing pipeline has been implemented using the NumPy and
+SciPy libraries [8].
+
+3.4
+
+Feature Extraction
+
+After preprocessing, the manually created segments have been divided into
+equally sized intervals of 4096-millisecond length. This subdivision was necessary to get a larger amount of samples for the training of the classifiers.
+Moreover, the length has been chosen to be a power of two, to make sure
+that the Fast Fourier Transform, which is used for feature extraction, performs efficiently. In the Multiple-Instance Learning setting, those intervals
+correspond to the bags with every channel being an instance.
+A set of features has then been generated for every channel in each bag.
+In addition to statistical measures, widely used features from EEG frequency
+analysis have been employed.
+The following features have been calculated on the filtered signal: arithmetic mean, variance, skewness, kurtosis, lower quartile, median, and upper
+quartile.
+In neurophysiology, power in certain frequency bands is associated with
+diﬀerent forms of brain activity. For every frequency band the normalised
+total power has been calculated, with the normalisation factor being the
+power in the 1-30 Hz band.
+
+5
+
+Figure 1: Fourier spectrum of one channel from an example EEG. Characteristic frequency bands are highlighted.
+
+4
+
+Results
+
+To evaluate the performance of the three classification algorithms mentioned
+above, several tests on diﬀerent datasets have been carried out. For the
+implementation of the testing framework, the misvm library [5], which is
+specialised in Multiple-Instance Learning, has been used. Additional tools
+have been taken from the scikit-learn library [12].
+The number of channels considered was reduced for evaluation purposes.
+This is motivated by the fact that in an EEG, signals from neighbouring electrodes are highly correlated. Using only a subset of all channels considerably
+reduces the computation time but should only have a minor eﬀect on the
+overall characteristic pattern of a bag. Our selection of EEG channels includes all electrodes from the international 10-20 system and 20 additional
+electrodes that have been randomly chosen from the remaining set.
+As the performance of Support Vector Machines can be influenced using
+parameter tuning, an extensive grid-search for each of the algorithms and
+kernels has been employed to detect the appropriate configurations. The
+tables in the following section only show results for the best configuration.
+See [9] for full tables.
+
+6
+
+4.1
+
+Test Set 1 (TS1)
+
+In the first test, EEG measurements from 4 diﬀerent subjects have been
+combined to form a set with 160 bags. From every EEG, 40 bags have been
+randomly chosen such that half of them have a negative and half of them a
+positive label. This dataset represents the ideal case where data from many
+diﬀerent subjects is used to fit a highly generalised model.
+kernel/algo.
+linear
+polynomial
+rbf
+
+SIL
+acc
+auc
+49 ±14 0.64 ±0.02
+50 ±14 0.60 ±0.02
+
+mi-SVM
+acc
+auc
+62 ±16 0.62 ±0.21
+63 ±13 0.59 ±0.12
+61 ±17 0.62 ±0.21
+
+MI-SVM
+acc
+auc
+64 ±16 0.60 ±0.23
+62 ±11 0.57 ±0.16
+58 ±10 0.54 ±0.14
+
+Table 1: Summary of evaluation results for Test Set 1 (acc: mean accuracy
+in %, auc: area under the mean ROC curve, ±: standard deviation)
+
+4.2
+
+Test Set 2 (TS2)
+
+The second test only uses data of one subject. The 160 bags have been
+randomly drawn in the same manner as for TS1. Using this dataset we
+want to check if EEG features are significantly diﬀerent from one person to
+another. A high discrepancy between the accuracies achieved on TS1 and
+TS2 would mean that patterns learned on a certain individual cannot be
+used to classify another individual’s patterns.
+kernel/algo.
+linear
+polynomial
+rbf
+
+SIL
+acc
+auc
+51 ±9
+0.73 ±0.14
+54 ±11 0.75 ±0.20
+
+mi-SVM
+acc
+auc
+64 ±7
+0.69 ±0.11
+67 ±15 0.71 ±0.20
+63 ±11 0.64 ±0.13
+
+MI-SVM
+acc
+auc
+67 ±11 0.69 ±0.13
+69 ±12 0.75 ±0.14
+63 ±12 0.64 ±0.12
+
+Table 2: Summary of evaluation results for Test Set 2 (acc: mean accuracy
+in %, auc: area under the mean ROC curve, ±: standard deviation)
+
+4.3
+
+Test Set 3 (TS3)
+
+In the third test we want to check if a model trained on data from one subject
+generalises well enough to correctly classify samples from another subject.
+The training set consists of 144 bags taken from TS2. For validation, 72
+positive and 72 negative bags have been randomly chosen from an EEG
+from a diﬀerent subject.
+
+7
+
+kernel/algo.
+linear
+polynomial
+rbf
+
+mi-SVM
+acc auc
+61 0.59
+57 0.58
+57 0.64
+
+MI-SVM
+acc auc
+59 0.59
+57 0.58
+59 0.61
+
+Table 3: Summary of evaluation results for Test Set 3 (acc: accuracy in %,
+auc: area under the ROC curve)
+
+Figure 2: ROC plot for a cross-validated (steps encoded by colours) MI-SVM
+test on TS2. Note the high variance between the diﬀerent cross-validation
+steps. (SVM parameters: kernel: polynomial with p=4, C =1)
+
+5
+
+Discussion
+
+As tables 1-3 show, none of the algorithms that have been evaluated in
+this work were able to reach an outstanding classification accuracy on our
+datasets. The highest score was 69% classification accuracy for one configuration on TS2. Nevertheless, we could show that it is possible to find classifiers whose accuracy is clearly above chance level. Despite their mediocre
+overall performance, the two MIL algorithms seem to confirm our initial hypothesis about the structure of the problem. Comparing their results with
+the ones of the naive approach, we can conclude that it is indeed legitimate
+8
+
+to apply the MIL setting to our problem. In contrast to MIL, SIL did not
+perform better than chance.
+However, there seems to be no notable diﬀerence between the MI-SVM
+and mi-SVM algorithms regarding the achieved scores. Both yield accuracies
+in the same range, with comparable variance among the cross-validation
+steps. This finding suggests that, in our task, the increased complexity of
+the mi-SVM algorithm is not reflected in the quality of the results.
+The comparison of the TS1 and TS2 test sets shows that there is a clear
+trend towards better accuracies in TS2, even though the diﬀerence is not
+very large. This indicates that the character of the extracted features may
+be closely tied to the EEG of an individual subject. In the last test case
+(TS3), we applied a model learned on the subject from TS2 to a diﬀerent
+subject than that in TS1. The results support our anticipation from above
+and clearly show that both of our SVMs are unable to generalise well enough
+to classify data from a completely unknown subject.
+Interestingly, in most of the cases, the linear kernel performed at least
+as good as polynomial or radial basis kernels. Furthermore, the high variance in the accuracies and AUC scores between the cross-validation steps
+indicates that our SVM produces a rather unstable solution. By comparing
+the AUC scores for the diﬀerent test cases, we notice remarkably high scores
+for the SIL algorithm, although its accuracy is around 50 %. This observation contrasts with results from the remaining test cases where a higher
+AUC score in general correlates with a better accuracy. The cause for this
+discrepancy remains unclear.
+
+5.1
+
+SVM parameter tuning
+
+The tables shown in the results section only represent a summary of a large
+number of measurements that have been performed with diﬀerent values
+for the parameters of our SVMs. As with most SVM based methods, a
+grid-search was necessary to identify the most suitable configurations. Even
+though we are convinced that further tuning of those parameters will not
+change the overall outcome of our evaluation, slightly higher accuracies may
+be achieved with diﬀerent parameters.
+
+5.2
+
+Channel selection
+
+Another reason for the moderate accuracies of our classifiers may be the
+reduction of channels. We assumed that discarding a certain number of
+channels from an EEG does not deteriorate the quality of information since
+neighbouring electrodes are likely to record highly correlated signals. The
+basis for our final selection was a widely used standard subset of EEG electrodes. It is however, still possible that some of the most meaningful channels were dropped in this step.
+9
+
+5.3
+
+MIL assumption
+
+One of the most important factors in our classification task is the initial
+MIL assumption. We suspect that the standard MIL assumption does not
+perfectly fit the EEG problem and that introducing a variable threshold
+for the number of positive (negative) instances required for a bag to be
+considered positive (negative) could increase the accuracy of the classifier.
+On the other hand, this finding could also indicate that having a trained
+person do manual classification by visual assessment does not always enforce
+the labelling rules as consistently as an automatic process does.
+
+6
+
+Conclusion
+
+In this work we applied methods from supervised learning to classify EEG
+measurements into high- and low-quality segments. Using two Support Vector Machines for Multiple-Instance Learning by Andrews, Tsochantaridis
+and Hofmann [2], we showed that automatic EEG classification is possible
+and that the task is indeed a Multiple-Instance Learning problem. The
+comparison of the two MIL SVMs showed no notable diﬀerence in accuracy
+between both algorithms. The mediocre overall performance leads to the
+conclusion that the widely used standard MIL assumption is inappropriate
+for our case. Therefore, it seems likely that replacing it with a thresholdbased assumption will reflect the problem more accurately.
+
+10
+
+References
+[1] Noor Kamal Al-Qazzaz, Sawal Hamid Bin MD. Ali, Siti Anom Ahmad andKalaivani Chellappan, Md. Shabiul Islam, and Javier Escudero. Role of eeg as biomarker in the early detection and classification
+of dementia. The Scientific World Journal, 2014.
+[2] Stuart Andrews, Ioannis Tsochantaridis, and Thomas Hofmann. Support vector machines for multiple-instance learning. In Advances in
+Neural Information Processing Systems 15, pages 561–568. MIT Press,
+2003.
+[3] Arnaud Delorme A B, Terrence Sejnowski, and Scott Makeig. Technical note enhanced detection of artifacts in eeg data using higher-order
+statistics and independent component analysis, 2006.
+[4] Thomas G. Dietterich, Richard H. Lathrop, Tomas Lozano-Perez, and
+Arris Pharmaceutical. Solving the multiple-instance problem with axisparallel rectangles. Artificial Intelligence, 89:31–71, 1997.
+[5] Gary Doran and Soumya Ray. A theoretical and empirical analysis
+of support vector machine methods for multiple-instance classification.
+Machine Learning, 97:79–102, 2013.
+[6] Francisco J. Fraga, Tiago H. Falk, Lucas R. Trambaiolli, Eliezyer F.
+Oliveira, Walter H. L, Paulo A. M. K, and Renato Anghinah. Towards
+an eeg-based biomarker for alzheimer’s disease: Improving amplitude
+modulation analysis features, 2013.
+[7] F Hatz, M Hardmeier, H Bousleiman, S Rüegg, C Schindler, and
+P Fuhr. Reliability of fully automated versus visually controlled preand post-processing of resting-state eeg. Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology,
+126 2:268–74, 2015.
+[8] Eric Jones, Travis Oliphant, Pearu Peterson, et al. SciPy: Open source
+scientific tools for Python, 2001–. [Online; accessed 2016-11-27].
+[9] Patrick Kahr. Bachelors’thesis: Classification of resting-state eeg into
+high- and low-quality segm,ents using multiple-instance learning support vector machines. 2016.
+[10] Kevin McEvoy, Kyle Hasenstab, Damla Senturk, Andrew Sanders, and
+Shafali S. Jeste. Physiologic artifacts in resting state oscillations in
+young children: methodological considerations for noisy data. Brain
+Imaging and Behavior, 9(1):104–114, Mar 2015.
+
+11
+
+[11] Maresova P., Klimova B., Novotny M., and Kuca K. Alzheimer’s and
+parkinson’s diseases: Expected economic impact on europe-a call for a
+uniform european strategy. Journal of Alzheimer’s Disease, 2016.
+[12] F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion,
+O. Grisel, M. Blondel, P. Prettenhofer, R. Weiss, V. Dubourg, J. Vanderplas, A. Passos, D. Cournapeau, M. Brucher, M. Perrot, and
+E. Duchesnay. Scikit-learn: Machine learning in Python. Journal of
+Machine Learning Research, 12:2825–2830, 2011.
+
+12
+
+Registration of Orofacial Clefts on 3D Surfaces
+with Statistical Shape Models
+2018
+
+1
+
+Introduction
+
+Orofacial clefts (OFC) are one of the most common birth defects worldwide.
+Depending on several factors, prevalence varies between 0.04 and 0.2 percent.
+Treatment of OFC involves different specialists such as surgeons, dentists and
+speech therapists [1]. By visualising this condition, treatment and education of
+specialists can be simplified. Surgery plans can be visualized in 3D, surgical
+results can be predicted, and occluded parts can be reconstructed. This can be
+achieved by building a shape model of the condition and achieving correspondence to individuals. A further output of such a model could be a classification
+of the cleft type.
+Statistical shape models (SSM) are a well-known method for modelling
+shapes and shape variation. During the process of building a model, 3D surfaces
+of different cleft pathologies are used to learn the different shape deformations.
+The final model can then be used to register unknown pathologies and transfer
+knowledge from the model to individual pathologies.
+
+1.1
+
+Goal
+
+We build a shape model capable of describing different cleft pathologies. OFCs
+are described as a 3D surface. A subset of points can be picked from the
+surface, which can then be used for modelling. As high quality 3D scans are
+not available, we use hand-modelled 3D surfaces to learn the pathologies from,
+and then expand our model with synthetic variability. Our main goal is to
+achieve a close fit in the region of the OFC. However, resemblance to the affected
+individual should be preserved. We evaluated the model in experiments with
+surfaces generated by computed tomography (CT) and 3D scanners.
+
+1
+
+2
+
+Background
+
+The problem of 3D modelling and registration is frequently mentioned in analysis and segmentation of CT data [2]. Models have been built for a large number
+of body parts, organs, and many pathologies [3, 4]. In the process, different types of models have evolved from the basic statistical shape model, such
+as Active Shape Models, to either improve accuracy or reduce training data
+needed [5]. The data used for segmentation and analysis is mostly generated
+by CT or magnetic resonance imaging (MRI). The use of 3D scanned surfaces
+in medical image analysis offers a few advantages. Modern 3D scanners can be
+built smaller, even portable, generate scans faster, and they are much cheaper.
+Furthermore, hand modelled pathologies offer better correspondence with fewer
+data samples. Howefer, it is not clear how differences in hand modelled data and
+anatomical data will affect the capabilities of the model, nor how the quality
+compares to a CT or MRI in terms of registration and segmentation. The main
+goal of this work is thus to evaluate the differences between CT data and 3D
+scans in registration and the effect of hand-modelled pathologies when used for
+OFC model building.
+
+2
+
+3
+
+Methods
+
+The two most important methods used throughout this paper were one for
+model building, and one for model fitting. The models we built are described
+by shape deformations which show differences between two instances. These
+deformations are also used to describe observed surfaces during model fitting.
+
+3.1
+
+Shape and Deformation
+
+All surfaces used in this work are described by a set of points in a three dimensional coordinate system. Shapes can then be modelled as shape changes.
+We start with a reference shape ΓR and add a deformation to every Point. A
+point in a given instance can then be described by adding a vector to the same
+point in the reference. This vector is called a deformation vector. The set of
+all deformation vectors of a shape u is called a deformation field. It defines the
+shape ΓT as seen in Figure 1.
+
+Figure 1: This figure shows the green reference, the red shape and the blue
+deformation field describing the shape.
+
+3.2
+
+Gaussian Process
+
+Gaussian processes are used to model distributions over a domain. In this paper
+we use them to model the shape distribution. The deformation field can be seen
+as a function u mapping every point x to a new point with the same dimension:
+u(x) : R3 → R3
+
+(1)
+
+The Gaussian process modelling this deformation field is defined by a mean
+function µ(x) and a kernel function k(x, x0 ):
+GP (µ, k)
+3
+
+(2)
+
+With the use of a Gaussian process we assume our deformations to be normally
+distributed. The underlying normal distribution N (ū, Σ), with mean deformation field ū and covariance matrix Σ is defined by:
+N (~
+µ, K),
+µ
+~ = (µ(x))x∈ΓR ,
+
+(3)
+
+K = (k(x, x0 ))x , x0 ∈ ΓR
+
+(4)
+
+The advantage of the Gaussian process over the simple normal distribution is
+the use of a mean function and a kernel function, which increase the flexibility
+for building the model.
+
+3.3
+
+Kernels
+
+Gaussian processes model distributions with kernel functions. When modelling
+complex correlations on multiple scales, kernel functions can be combined [6].
+We used this to combine empirical kernel functions with analytical kernel functions, to reduce the amount of data needed and increase model flexibility.
+The empirical kernel is calculated by using corresponding shapes and applying the standard mean and covariance formulas:
+n
+
+µ(x) = ū(x) =
+
+1X i
+u (x)
+n i−1
+
+(5)
+
+n
+
+k(x, x0 ) =
+
+1 X i
+i 0
+¯
+¯ 0 ))T
+(u (x) − u(x))(u
+(x ) − u(x
+n−1 i
+
+(6)
+
+We built our empirical kernel from five hand-modelled heads with different cleft
+types, as seen in Figure 2, provided by Kant[7]. As the data is hand-modelled,
+it has less detail than real head surfaces. However, the correspondence is much
+easier to achieve and the concept of the cleft can be learnt from this data.
+
+Figure 2: This figure shows the hand modelled heads with the different cleft
+types. The heads were provided by Kant[7].
+We added further variability with a Gaussian kernel function:
+k(x, x0 ) = exp(−
+
+kx − x0 k2
+) ∗ I3×3
+σ2
+
+(7)
+
+This kernel correlates points through a normal distribution. Points close to each
+other are more strongly correlated than points far apart. Variations on multiple
+scales can be modelled by combining different Gaussian kernels, multiplied with
+their weights.
+
+4
+
+Local variability is added by a change point kernel. It is a combined kernel
+consisting of a weighting kernel kd and the weighted kernel kv . For a distance
+measure d : Rn → R+ is needed, and a point p to measure distance to.
+kd (x, x0 ) =
+
+1
+1
+∗
+∗ I3×3
+1 + d(x, p) 1 + d(x0 , p)
+
+(8)
+
+The weighting kernel kd can then be used to vary the amplitude k(x, x0 ) = kv kd
+depending on the distance to point p.
+
+3.4
+
+Fitting
+
+In order to describe a given target shape with the model, the model parameters
+that best fit the instance need to be found. This process is called model-fitting.
+Before fitting, the target and the model need to be aligned. This is done with
+Procrustes alignment [8]. In order to find the best model parameters, an error
+function needs to be defined. In this paper we used kΓT (x) − ΓR (x)k2 a square
+distance error function. We then evaluate the error on a uniformly distributed
+set of surface points S and minimize the total error:
+X
+kΓT (x) − ΓR (x), u(x)k2
+(9)
+α = min
+α
+
+x∈S
+
+The sampling region for the evaluation points can be adjusted to emphasise
+a good fit of a part of the model. The Limited-memory Broyden-FletcherGoldfarb-Shanno[9] algorithm is then used to optimize the model parameters.
+
+5
+
+4
+
+Experiments and Results
+
+In all experiments, we built a model in a first step and fitted the model to
+real patient data in a second step. Model building and fitting is by done using
+the Scalismo framework. The shapes used in model building are the five hand
+modelled shapes from Figure 2. For testing, we used surfaces generated from
+CT scans and surfaces generated by 3D scanners provided by Kant[7]. The CT
+surfaces are complete surfaces, also modelling internal parts of the cleft and the
+oesophagus. As scanning resolution is limited, the surfaces have visible steps in
+the z-direction. The 3D scans have a better resolution. However, they are much
+noisier and have missing parts. As seen in Figure 3(d), the 3D scans also have
+a tube used for respiration which occlude parts of the mouth region.
+
+(a)
+
+(b)
+
+(c)
+
+(d)
+
+Figure 3: This figure shows the patient data used for model testing. (a), (b)
+and (c) are surfaces generated from CT scans, and (d) is a surface generated by
+a 3D scanner. The data was provided by Kant[7].
+
+4.1
+
+Error
+
+In the fitting process, we used square distance as the error function. The evaluation is done with a Euclidean distance function, measuring the distance between
+a point on the target surface and the closest point of the model. As one point
+is not meaningful, we used a set of random uniformly sampled points.
+The fitting and evaluation error was also measured over different regions of
+the surface. The regions used can be seen in Figure 4. They are used to only
+regard points in a given region for fitting to be able to achieve the best possible
+result in the interesting region. In evaluation, the regions are used to not only
+measure the general error, but also the error in the important cleft region. This
+is necessary because registration should be good in the mouth region in order
+to support further application purposes. Ideally, the fitting error would be
+measured over the head surface, and the distance measured in the mouth region
+would be smaller than 0.1 millimetres.
+
+4.2
+
+Experiment 1
+
+The goal of this experiment was to generate a base line for fitting, which can then
+be used in further experiments. The model used for this experiment was a basic
+model built from a empirical kernel function computed from hand modelled
+data. This function is combined with a multi scale Gaussian kernel to add
+variability. The kernel parameters used can be seen in Table 1.
+
+6
+
+(a)
+
+(b)
+
+(c)
+
+Figure 4: The different regions used for error measurement can be seen in this
+figure. Figure (a) shows head surface in red, (b) shows the face region, and (c)
+shows the mouth region where the externally visible cleft occurs.
+The model was fitted to the surfaces generated from CT scans as these
+surfaces are complete. The fitting error was measured over all different regions
+and the evaluation error was also measured over the different regions.
+Level
+1
+2
+3
+
+σ (mm)
+5
+10
+25
+
+α (mm)
+0.2
+0.6
+1.2
+
+Table 1: Gaussian kernel parameters used for Experiment 1. The variance σ
+models the correlation distance and the factor α models the deviation
+
+4.2.1
+
+Results
+
+Fitting results can be seen in the plots in Figure 5. As expected, results get
+better when smaller fitting regions are chosen. The best results are achieved
+when the fitting region and the evaluation region are identical. However, the
+problem with this is that identity is lost, when fitting only on the mouth region.
+Error for Different Fitting Regions
+
+5
+
+5
+
+4
+
+4
+
+Error Mouth Nose (mm)
+
+Error Face Surface (mm)
+
+Error for Different Fitting Regions
+
+3
+
+2
+
+1
+
+3
+
+2
+
+1
+
+0
+
+0
+Head Surface
+
+Face Surface
+
+Mouth Nose
+
+Head Surface
+
+Face Surface
+
+Fitting Regions
+
+Fitting Regions
+
+(a)
+
+(b)
+
+Mouth Nose
+
+Figure 5: The evaluation error measured can be seen for different fitting regions
+in these plots. (a) shows the error measured on the face region for the different
+fitting regions, and (b) shows the error measured on the mouth region.
+
+7
+
+4.3
+
+Experiment 2
+
+To overcome the problems seen in the first experiment, we expanded our model.
+The variability around the cleft region was increased by adding a change point
+kernel function. The parameters can be seen in table 3. The general variability
+generated by the multi scale Gaussian kernel was reduced as this kernel no
+longer has to model the large deformations in the cleft region. The parameters
+can be seen in Table 2.
+Level
+1
+2
+
+σ (mm)
+6
+25
+
+α (mm)
+0.2
+0.4
+
+Table 2: The parameters used for the Gaussian kernel function in Experiment
+2.
+
+Level
+1
+2
+
+σ (mm)
+5
+10
+
+α (mm)
+0.2
+0.8
+
+Table 3: The parameters used for the Gaussian change point kernel used for
+Experiment 2.
+
+4.3.1
+
+Results
+
+As seen in the plots in Figure 6, this model improves results. The evaluation
+error on the face region is reduced when fitted on the face region, which shows
+that the model with reduced overall variability is still capable of modelling
+different faces. More interestingly, the error measured on the mouth region is
+almost identical when the fitting error is measured on the face and on the mouth
+region. This means we can measure the fitting error on the face region which
+preserves identity and still have an acceptable fitting result in the mouth region.
+Error for Different Fitting Regions
+
+Error for Different Fitting Regions
+4.5
+
+4
+
+4
+
+3.5
+
+3.5
+
+Error Mouth Nose (mm)
+
+Error Face Surface (mm)
+
+4.5
+
+3
+2.5
+2
+1.5
+
+3
+2.5
+2
+1.5
+
+1
+
+1
+
+0.5
+
+0.5
+
+0
+
+0
+Head Surface
+
+Face Surface
+
+Mouth Nose
+
+Head Surface
+
+Face Surface
+
+Fitting Regions
+
+Fitting Regions
+
+(a)
+
+(b)
+
+Mouth Nose
+
+Figure 6: The evaluation error of Experiment 2 measured for the different fitting
+regions.
+
+8
+
+4.4
+
+Experiment 3
+
+This experiment uses the model from Experiment 2, but the patient data used
+is generated by a 3D scanner. This introduces further complexity by adding
+artefacts to the data, such as tubes for respiration. Furthermore, the scans
+contain holes from measuring errors. The goal is to compare the performance
+between CT data and 3D scans.
+4.4.1
+
+Results
+
+The plots in Figure 7 show fitting results for 3D scans and CT surfaces. The
+error measured for the 3D scans increases compared to that in the CT surfaces.
+Artefacts could be possible reasons for this increase. However, the increase is
+not dramatical, if only the mouth region is considered. Here the increase is only
+about 0.1 millimetres.
+Target Comparison
+
+Target Comparison
+
+4
+2.5
+
+3
+
+Error Mouth Nose(mm)
+
+Error Face Surface(mm)
+
+3.5
+
+2.5
+2
+1.5
+1
+
+2
+
+1.5
+
+1
+
+0.5
+0.5
+0
+
+0
+CT Surfaces
+
+Surface Scan
+
+CT Surfaces
+
+Surface Scan
+
+Targets
+
+Targets
+
+(a)
+
+(b)
+
+Figure 7: The evaluation error of fitting CT surfaces and a 3D scan. The fitting
+error is measured on the face region.
+
+9
+
+5
+
+Conclusion
+
+Results show that our model is capable of adapting to different OFCs generated
+by CT and 3D scans. However, Experiments 1 and 2 show that the region for
+fitting needs to be limited to achieve good fitting results. Variability can be
+modelled globally, but results in the cleft region are not good enough. They
+can, however, be improved by modelling variance more locally around the cleft
+region.
+Target surfaces, used for testing, also have a great effect on accuracy. In
+our research, we have seen that target surfaces often are of lower quality. Some
+surfaces are bumpy and distorted. Other common problems are occlusions,
+artefacts, and holes. This could be the main reason for CT surfaces achieving
+better results than 3D scanned surfaces.
+Results show that models for registration of OFCs can be built. However, the
+accuracy achieved is not good enough for medical use. The distance in the cleft
+region especially has to be reduced further, in order to support use cases like
+operation planning. Furthermore, tests were only done with three CT surfaces
+and one 3D scan. The small amount of test data does not allow us to make any
+quantitative statements. The results for the CT surfaces are, however, more
+representative as multiple different surfaces were used for testing. However,
+parameters for model building and thresholds were never tested on larger sets
+of data and thus cannot be seen as generally good.
+
+5.1
+
+Future Work
+
+In the future, experiments could be done on bigger data sets. Parameters could
+be optimized by evaluating the error on a large amount of surfaces. A set of
+parameters could then be found that can be considered good in the general
+case. A larger dataset could, however, also be used for model building. The
+hand modelled data used for the empirical kernel could then be expanded with
+real data. A more accurate model of cleft deformation could be an advantage
+of this approach. Furthermore, the model would also learn deformation in real
+data, which could lead to better identity preservation and removal of distortion.
+Accuracy in the cleft region could be improved by using more variations of
+the cleft surface. The existing hand modelled data could be modified to add
+further cleft shapes. This would enhance local variation.
+A large model with only global variance could be used to detect outliers,
+such as tubes. They could then be removed during the fitting process. This
+would lead to new holes. However, surfaces not belonging to the face could be
+excluded. This would reduce the error, and missing parts could be reconstructed
+after model fitting.
+Improvements could also be achieved by using different modelling approaches.
+One possibility would be to use an Active Shape Model [10] to segment the CT
+data. This approach could lead to improved results without the need for further
+hand modelled data or a large set of real surfaces.
+
+10
+
+References
+[1] P. Agbenorku, “Orofacial clefts: a worldwide review of the problem,” ISRN
+Plastic Surgery, vol. 2013, Article ID 348465, 2013.
+[2] T. F. Cootes and C. J. Taylor, “Statistical models of appearance for medical
+image analysis and computer vision,” in Medical Imaging 2001: Image
+Processing, vol. 4322, pp. 236–249, International Society for Optics and
+Photonics, 2001.
+[3] D. Shen, Y. Zhan, and C. Davatzikos, “Segmentation of prostate boundaries
+from ultrasound images using statistical shape model,” IEEE transactions
+on medical imaging, vol. 22, no. 4, pp. 539–551, 2003.
+[4] C. Lorenz and N. Krahnstöver, “Generation of point-based 3d statistical
+shape models for anatomical objects,” Computer vision and image understanding, vol. 77, no. 2, pp. 175–191, 2000.
+[5] T. F. Cootes and C. J. Taylor, “Anatomical statistical models and their role
+in feature extraction,” The British journal of radiology, vol. 77, no. suppl 2,
+pp. S133–S139, 2004.
+[6] D. Shen, Y. Zhan, and C. Davatzikos, “Gaussian processes for machine
+learning,” IEEE transactions on medical imaging, vol. 22, no. 4, pp. 539–
+551, 2003.
+[7] K. Kant, Models of Cleft Lip and Cleft Palate. Forschungsgruppe Knowledge Visualization, ZHDK. URL http://kathikant.com/.
+[8] A. Lorusso, D. W. Eggert, and R. B. Fisher, A comparison of four algorithms for estimating 3-D rigid transformations. University of Edinburgh,
+Department of Artificial Intelligence, 1995.
+[9] J. Nocedal, “Updating quasi-newton matrices with limited storage,” Mathematics of computation, vol. 35, no. 151, pp. 773–782, 1980.
+[10] T. F. Cootes, C. J. Taylor, D. H. Cooper, and J. Graham, “Active shape
+models-their training and application,” Computer vision and image understanding, vol. 61, no. 1, pp. 38–59, 1995.
+
+11
+
+Wireless Network Safety in Basel
+
+December 23, 2018
+
+Abstract
+The widespread use of wireless local area networks makes them a lucrative target for
+criminals. Users of open wireless networks are especially susceptible to attacks. In this
+work, we found that over 90 % of wireless access points in Basel are encrypted. However,
+among the remaining networks are mostly open networks of well-known public organizations.
+Our measurements show that within a time of approximately 20 min of broadcasting four
+such well known networks from an antenna in public places in Basel, 318 unique devices
+connected to these evil twin networks, making them potentially vulnerable to man-in-themiddle attacks. Our study did not take into account higher-layer encryption mechanisms.
+
+1
+
+Introduction
+
+internet connectivity is becoming an essential part of today’s society, as are portable devices with
+access to the internet. According to a white paper by Cisco from June 2017 [1], the use of wireless
+networks continues to be on the rise. The number of wireless local area network (WLAN)
+hotspots is predicted to undergo a 6-fold increase from 2016 to 2021. By 2021, WLAN traffic
+is projected to account for 51 % of all internet traffic [1].
+The attractiveness of a given technology as a target for criminal abuse naturally increases
+with how widespread that technology is. WLAN connections are used for harmless activities like
+video streaming, but also for activities with higher criminal potential such as online shopping
+or personal banking. Consequently, finding and exploiting weaknesses in wireless security can
+be a lucrative activity for criminals.
+Compared to wired local area network (LAN), attacks on WLAN targets are facilitated by
+the more diffuse propagation of radio waves compared to the information flow contained in a
+wire. Therefore, an attacker generally does not need to get physical access to any hardware
+for a successful attack. There are various technologies to encrypt wireless communication, but
+they require sharing some sort of secret through a different medium before the connection
+can be made [2]. This seems adequate for protecting a network with a handful of clients that
+infrequently change such as a residential network. However, a public organization offering
+complimentary WLAN access, for example a library, a coffee shop or an airport, might choose
+to omit these measures in favor of convenience. In such locations, one can often find access
+points (APs) without any form of authentication, so-called open APs. The lack of authentication
+and encryption makes exploitation of such APs trivial.
+The most basic attack on unsecured APs is called evil twin (ET) [3], which is the focus of
+this paper. In such an attack, an adversary sets up a rogue AP in range of the legitimate AP
+and tricks users into connecting to the illicit AP instead of the legitimate one to eavesdrop or
+even modify traffic. As a convenience, most client devices maintain a list of known networks
+1
+
+that the user has joined at some point. If such a network is again in range, most devices will
+join that network again automatically. This automation facilitates ET attacks, as it is sufficient
+for the service set identifier (SSID) of the genuine AP to be in the list of known networks for
+the attack to work.
+According to the full dataset of WiGLE, the fraction of open APs has decreased substantially
+in the last 10 years from 35.7 % to 4.2 % [5]. A change of default values from “disabled by default”
+to “enabled by default” for WLAN security [4] by the hardware vendors as well as increased
+awareness by consumers are likely to be responsible. This paper seeks to shed light on the
+question whether ET attacks are still practically feasible in 2018. This includes answering the
+following questions:
+• How many open WLAN hotspots are there currently in Basel?
+• Are there any clients that connect to an ET of a well-known public wireless network?
+• How do the questions above differ by hardware vendor?
+As part of the presented research, 4,031 new unique APs were contributed to WiGLE. As of
+November 2018 in Basel, 90 % of APs were using Wi-Fi protected access II (WPA2) while 9 %
+of all APs were open. Four ET APs with different SSIDs were run for 22 min, during which 318
+unique device connections were registered.
+
+2
+
+Related Work
+
+WiGLE1 is a global open database for wireless network AP locations. Since the start of the
+platform in September 2001, a total of 506,798,911 APs with locations were added (as of December 23, 2018). Roughly 200,000 to 300,000 networks are added on a daily basis [5]. Early,
+but still valid, criticism about WiGLE is the uncontrolled quality of its data due to the hobbyist
+nature of the project [6].
+
+3
+
+Methods
+
+3.1
+
+Access Point Data
+
+In order to improve the quality of the data on WiGLE, networks were contributed to the
+database. The information about these WLAN-APs were gathered by using the WiGLE app
+for Android while walking or cycling in the city of Basel. The smartphone model was a Huawei
+G525-U00 running Android 4.1.2.
+The analysis was performed by extracting data from the WiGLE application programming
+interface (API). Only networks in Basel that were last seen since October 2018 were considered.
+The location for Basel was specified as the points that fall within the coordinates 47.552,2°N to
+47.579,6°N and 7.561,3°E to 7.613°E.
+The WiGLE database contains information about the encryption status of the APs, but for
+some of those networks, the encryption status is indicated as “unknown”. We have manually
+analyzed the most popular of those networks and discovered that all of those are, in fact, open
+networks. Therefore, the networks marked as “unknown” were treated as open networks for the
+analysis.
+A subtle point to note is that records in the WiGLE database are per APs. There can be
+multiple APs per SSID. This is especially the case to make a WLAN available over a wide area
+1
+
+https://wigle.net
+
+2
+
+or to share the load of many users. However, SSIDs are what a user sees or has in their known
+networks list.
+
+3.2
+
+Evil Twin Feasibility Study
+
+ET APs were created by using the tool airbase-ng from the aircrack-ng suite2 (version 1.4). The
+software was installed on a Raspberry Pi 3 running Raspbian stretch. The WLAN adapter built
+into the Raspberry Pi was not fully supported by aircrack-ng; therefore, an alternative adapter
+was used (Cisco Linksys WUSB600Nv2). A dynamic host configuration protocol (DHCP) server
+(dnsmasq, version 2.76) was installed to assign IP addresses to connecting clients, but the rogue
+APs were not connected to the internet. Consequently, no domain name system (DNS) requests
+could be served, and traffic from target devices was not forwarded. Nevertheless, all outgoing
+connection attempts were recorded. The system was carried in a backpack and controlled from
+a tablet via a serial to USB converter. No attempt was made to specifically target any given
+client device; more precisely, no deauthentication attacks were launched [7]. Therefore, only
+clients that were not yet associated with any other AP were targeted.
+The APs were set up during a busy fair, the Herbstmesse, on busy public places in Basel:
+Barfüsserplatz, Marktplatz, Schifflände, and Kaserne. The list of SSIDs used is:
+• Coop free
+• MIGROS WiFi
+• Swisscom
+• unibas-public
+The four ET APs were launched in parallel for 2 to 5 min per location. Connected stations were distinguished by their media access control (MAC) addresses. The MAC address
+was also used to assign a given station to a device vendor based on a database shipped with
+Wireshark [8]. Such an assignment is possible because the first half of MAC addresses identifies
+the manufacturer, and the second half the actual network interface.
+
+4
+
+Results
+
+4.1
+
+Wireless Security Overview
+
+The data from WiGLE was used to analyze the WLAN security in Basel. 25,678 APs from
+Basel were sampled from the database. Figure 1A shows, on a logarithmic scale, the protection
+status in relative numbers of APs in Basel. One can see that approximately 90 % of all networks
+use WPA2, which is the current standard. The “open” APs represent 9 % of all APs in Basel.
+“Open” means that a connection with the AP can be established without a password. These
+open networks are the ones whose users are most susceptible to ET attacks. The remaining
+percent is split between the two older encryption standards: Wi-Fi protected access I (WPA1)
+and wired equivalent privacy (WEP) APs, which are both considered broken [9, 10].
+Figure 1B shows most commonly used SSIDs for these open APs. The SSID “MIGROS
+WiFi”, which was used in the ET experiments, is not among the top twenty, but in place
+61. Most of those SSIDs are obviously part of a large organization that intends to provide
+complimentary WLAN to its customers.
+2
+
+https://aircrack-ng.org
+
+3
+
+A
+
+B
+
+Figure 1: A Encryption status of wireless networks in Basel in logarithmic scale. Only network seen since the
+1st of October 2018 were counted. B The 20 most commonly used SSIDs in Basel that do not require a password
+to connect. Only network seen since the first of October, 2018 were counted.
+
+As already mentioned in Section 3, these numbers are based on APs, not SSIDs. How the
+number of APs per SSID is related to the users of a given SSID can only be reliably determined
+by the responsible network administrator. The data obtained from ET experiments, presented
+in the next section, could provide some insight into that matter.
+
+4.2
+
+Evil Twin Feasibility
+
+As part of the presented work, ET APs were created in public locations. The total time that
+the APs were active was 21 min and 49 s. During that time, 318 unique devices connected to
+either of the four APs.This corresponds to an average connection rate of 1 per 4.17 s.
+The relative number of connected clients is presented in Figure 2. The left chart shows the
+results by SSID. It is evident that the Migros SSID was the most popular one. Interestingly, the
+fraction by SSID shows the inverse order with respect to the data presented earlier (Figure 1,
+bottom). The network with most APs in the city received the least connections, and the network
+with the fewest APs achieved the most connections.
+The right hand side of Figure 2 shows the devices that connected to the ET APs grouped
+by the Manufacturer owning the organizationally unique identifier (OUI) of the device’s MAC
+address. Apple and Samsung together account for more than 75 % of all connected devices.
+
+4
+
+Clients who connected to an ET AP
+by SSID
+
+by Radio Manufacturer
+Apple
+
+MIGROS WiFi
+
+43.7%
+
+36.5%
+Coop free 27.4%
+19.2%
+
+17.0%
+
+Swisscom
+
+34.0%
+Samsung
+
+unibas-public
+
+10.7%
+Other
+3.8%
+7.9%
+Murata
+Huawei
+
+Figure 2: Relative number of clients who joined one of the evil-twin APs during the experiments. The radio
+manufacturer was assigned based on a list shipped with the Wireshark software. In the chart on the right,
+Manufacturers with a share of less than 2.5 % were grouped.
+
+5
+
+Discussion
+
+5.1
+
+Wireless Security
+
+Considering the approximately 10 % share of open APs, evil twin attacks are technically still
+feasible. This is further underscored by the large observed connections to ET APs.
+
+5.2
+
+Vendor or Manufacturer Market Share
+
+The vendor based data cannot be reasonably analyzed without taking into account the market share of the vendors as this is expected to significantly contribute to the occurrence of
+connections. Such an analysis requires knowledge of the device class of the connected clients.
+We assume that the connected clients were almost exclusively using smart phones, because the
+profile of the probed locations (extremely busy, outdoors, cold temperature) makes the use of
+bigger devices unlikely. Based on mobile web-access data in Switzerland for the end of 2016
+from NET-Metrics AG, iOS was used for 63 % of web site visits, while the use of Android
+was 36 % [11]. These market share numbers suggest that there are only two relevant mobile
+operating systems (OSs). If we assign all Apple devices that connected to our ET APs to iOS
+and all others to Android, we obtain the market shares of ET-susceptible smartphones. The
+values obtained are roughly 44 % for iOS, and 56 % for Android. Comparing these values to the
+internet access market share from above [11], owners of Android devices are disproportionately
+more likely to connect to an ET AP. This discrepancy could be due to inaccuracies in the small
+dataset we obtained, or changes of smartphone OS market shares, or actually real. However,
+further experiments are required to estimate and increase the confidence in the obtained data.
+
+5.3
+
+SSID-Based Analysis
+
+Interestingly, the SSID with highest numbers of connections, MIGROS WiFi, is not among the
+top 20 of the most common open SSIDs (Figure 1B). This raises questions about the relation
+between the number of APs per SSID and the number of users of that SSID.
+
+5
+
+5.4
+
+Higher Level Encryption
+
+The open systems interconnection (OSI) model specifies 7 layers of communication. The described attack surfaces are at the lowest 2 layers. Therefore, there are other ways to still ensure
+data confidentiality at higher levels, such as virtual private network (VPN) or transport layer
+security (TLS). With the methodology presented, it is not possible to evaluate the use of those
+higher level mechanisms. This is because of the inability of the presented evil-twin APs to
+serve DNS requests, or any other kind of request, which prevented any actual connections from
+being established, and consequently, from being observed. Any unencrypted data would have
+been exposed. Usage statistics of the Firefox web browser show an increasing adoption of the
+encrypted hyper text transfer protocol (HTTPS) [12]. Over the last two years, the percentage of
+web pages loaded with Firefox over HTTPS increased from 49 % to 77 %. While this increased
+adoption of HTTPS makes ET attacks less likely to be successful, there is still a significant
+portion of unencrypted traffic.
+It is important to keep in mind that the data presented is exploratory in nature. One major
+criticism is that WiGLE is not a reliable and complete list of APs. The fact that only a subset of
+the data from WiGLE could be retrieved and used for the analysis further weakens the quality
+of the data we presented here.
+
+6
+
+Conclusions
+
+In this paper, we demonstrated that, as of 2018, the first step of ET attacks is still trivial to
+complete. We suspect that the widespread use of open networks by well-known organizations is
+a facilitating circumstance. The fact that the vast majority of residential WLANs are secured
+can only protect against targeted attacks.
+We were unable to investigate how many of the clients who connected to ET APs were using
+higher-level encryption. Although there are indications that the adoption of application-layer
+encryption is increasing, this issue should be addressed in future work. Whether the observed
+disproportionally big share of Android devices among those clients is statistically significant, is
+another issue suitable for future research.
+
+References
+[1] Cisco,
+“The
+zettabyte
+era:
+Trends
+and
+analysis,”
+https://www.
+cisco.com/c/en/us/solutions/collateral/service-provider/visual-networking-index-vni/
+vni-hyperconnectivity-wp.html,
+Jun.
+2017,
+retrieved
+18.10.2018.
+[Online].
+Available:
+https://www.cisco.com/c/en/us/solutions/collateral/service-provider/
+visual-networking-index-vni/vni-hyperconnectivity-wp.html#_Toc484556825
+[2] K. Bauer, H. Gonzales, and D. McCoy, “Mitigating evil twin attacks in 802.11,” in 2008
+IEEE International Performance, Computing and Communications Conference. IEEE,
+Dec. 2008.
+[3] V. Roth, W. Polak, E. Rieffel, and T. Turner, “Simple and effective defense against evil twin
+access points,” in Proceedings of the first ACM conference on Wireless network security WiSec '08. ACM Press, 2008.
+[4] A. J. Nicholson, Y. Chawathe, M. Y. Chen, B. D. Noble, and D. Wetherall, “Improved access point selection,” in Proceedings of the 4th international conference on Mobile systems,
+applications and services - MobiSys 2006. ACM Press, 2006.
+6
+
+[5] “WiGLE statistics,” https://wigle.net/stats#mainstats, 2018, retrieved 23.12.2018.
+[Online]. Available: https://wigle.net/stats#mainstats
+[6] J. Letchner, D. Fox, and A. LaMarca, “Large-Scale Localization from Wireless Signal
+Strength,” in Proceedings of the National Conference on Artificial Intelligence, vol. 5, no. 6.
+AAAI, 2005, pp. 15–20.
+[7] SSYM’03: Proceedings of the 12th Conference on USENIX Security Symposium Volume 12. Berkeley, CA, USA: USENIX Association, 2003. [Online]. Available:
+http://users.csc.calpoly.edu/~bellardo/pubs/usenix-sec03-80211dos-html/aio.html
+[8] “Wireshark oui lookup tool,” https://www.wireshark.org/tools/oui-lookup.html, Nov.
+2018, retrieved 9.11.2018. [Online]. Available:
+https://www.wireshark.org/tools/
+oui-lookup.html
+[9] A. Bittau, M. Handley, and J. Lackey, “The final nail in WEP's coffin,” in 2006 IEEE
+Symposium on Security and Privacy (S&P'06). IEEE, May 2006, p. 15 pp.
+[10] E. Tews and M. Beck, “Practical attacks against WEP and WPA,” in Proceedings of the
+second ACM conference on Wireless network security - WiSec '09. ACM Press, 2009.
+[11] NET-Metrix AG, “Mobile Internetnutzung legt weiter zu,” https://www.net-metrix.ch/
+service/newsletter/newsletter-2017-01/mobile-internetnutzung-legt-weiter-zu, Jan. 2017,
+retrieved 10.11.2018.
+[12] Let’s Encrypt, “Percentage of Web Pages Loaded by Firefox Using HTTPS,”
+https://letsencrypt.org/stats/#percent-pageloads, Nov. 2018, retrieved 10.11.2018.
+[Online]. Available: https://letsencrypt.org/stats/#percent-pageloads
+
+7
+
+Continuous Formulations of the Maximum Clique
+Problem
+Universität Basel
+Basel, Switzerland
+
+I. I NTRODUCTION
+In an undirected simple finite graph, a clique is defined
+as a complete subgraph, i.e. it is a set of vertices where
+every two distinct elements in that set are adjacent. Graphs
+are defined in an abstract yet simple fashion, which is why
+they are often used as modeling tools in many fields of
+science. Depending on the context, cliques can be interesting
+to study because they can show structural properties of the
+data at hand. Many problems whose underlying models are
+graphs often boil down to finding or identifying cliques.
+In Chemistry, clique finding algorithms have been used in
+similarity-searching of chemical compounds [1]. In Electrical
+Engineering, identifying ill-behaving unit processors can be
+modelled as a clique finding problem [2]. A broad overview
+of applications can be found in [3].
+Finding large cliques efficiently is difficult. The Maximum
+Clique Problem (MCP) takes a graph as an input and returns
+a clique of maximal order. The k Clique decision problem on
+the other hand takes both a graph and a number k as inputs
+and determines whether or not the graph has a clique of order
+k and is well known to be NP-complete [4]. Because of this,
+it is conjectured that no algorithm that solves the MCP has a
+polynomial time complexity in the worst case. In fact, even
+finding a reasonable lower bound on the maximum clique size
+has is believed to be intractable [5]. However, given the interest
+in both solving the P vs. NP conjecture and in the practical
+applications of finding large cliques, a multitude of algorithms
+have been developed to solve the Maximum Clique Problem
+that yield good results when in practice.
+Clique finding algorithms can be categorised in two classes.
+Algorithms in the first class use the standard G = (V, E)
+set theoretical definition of a graph and, for the most part,
+attempt to exploit properties of the graph’s topology to cut
+down the search. Algorithms in the second class are the topic
+of this survey and they work with the graph’s adjacency
+matrix exclusively. Typically, they tend to boil down to solving
+algebraic constraint optimization problems that arise when
+reformulating the MCP thorough the lens of Linear Algebra.
+This second approach is beneficial since a lot is known
+about some types of constraint optimization problems. Furthermore, as we will see in the subsequent sections, some formulations are continuous rather than discrete, and this allows
+
+to make use of gradient descent like algorithms for maximizing
+the objective function at hand. Finally, these methods of
+solving the MCP show connections between computational
+graph theory as well as other areas of Computer Science,
+discrete mathematics and Linear Algebra.
+The structure of this survey as follows: the background
+section lists the necessary definitions and notation used in the
+subsequent chapters. We then introduce the standard discrete
+formulation of the MCP and move on to elaborate on continuous formulations of the MCP and on algorithms devised
+to sove them. In the discussion chapter we elaborate on the
+similarities and differences between these methods.
+II. BACKGROUND
+We use the following definitions and notations in this survey.
+Definition 1. An unweighted, undirected finite graph (from
+now on just called graph) is a tuple G = (V, E) comprised
+of a vertex set V = {1, . . . , n} for an n ∈ N and an edge set
+E ⊂ {A ⊂ V : |A| = 2}. The elements in V are called a
+vertices and a pair v, v 0 are are adjacent if {v, v 0 } ∈ E.
+In the following definitions we let G = (V, E) be an
+arbitrary graph.
+Definition 2. A clique in G is a subset C of V such that for
+every distinct pair of vertices v, v 0 in C, it holds that {v, v 0 } ∈
+E. We denote the maximum clique order of G with ω(G). A
+clique is also called maximal if it is not a the strict subset of
+a larger clique.
+Definition 3. Let and n = |V |. The adjacency matrix A
+of G is the n × n symmetric binary matrix A = (aij ) where
+aij = 1 if {i, j} ∈ E and aij = 0 otherwise. Furthermore,
+we let B = A + In and for a d ≥ 0, we let Md = (mij ) be
+the n × n matrix with mij = 1 if bij = 1 and mij = −d
+otherwise.
+Definition 4. For a graph with n vertices we define the
+standard Simplex ∆ as follows:
+n
+n
+o
+X
+∆ := x ∈ Rn≥0 :
+xi = 1
+i=1
+
+∆ can be thought of as an n dimensional analog of a triangle
+or a tetrahedron.
+
+Definition 5. For a set C ⊂ V we let xC ∈ ∆ ⊂ R|V | be
+the characteristic vector of C, given by
+(
+1 if i ∈ C
+1
+xC i =
+i = 1, . . . , |V |
+·
+|C|
+0 otherwise
+
+A. Evolutionary approach
+
+(1)
+
+The main drawback of (2) and (3) is that generally, only
+ω(G) can be computed and not a maximum clique. However,
+as proven by Motzkin et al [6], if C is a maximum clique, then
+the characteristic vector xC maximizes xT Ax on ∆, but since
+not every global maximum of the objective function takes the
+form of a characters tic vector, there is no bijection between
+the set of solutions of (2) and the set of maximum cliques of
+G.
+This problem was solved by Bomze [8]. He proposed the
+following optimization problem
+
+1 
+(4)
+max xT A + I x
+x∈∆
+2
+
+Here a set of vertices is encoded as a binary vector u, where
+ui = 1 if the vertex i is in the set. The restriction uj + ui ≤
+1 + aij makes it such that there must be an edge between
+i and j if ui = uj = 1. (1) asks for the u∗ whose sum
+of components is a maximized, and hence u∗ corresponds to
+the subset of vertices of V with maximal order that is also a
+clique.
+It is easy to see that a naive algorithm that solves (1) has a
+time complexity of at least O(2n ) in the worst case, because
+all u ∈ {0, 1}n have to be considered. This is analogous to
+the naive algorithm that solves the maximum clique problem
+by using the set theoretical definition of a graph, since there it
+is necessary to iterate through the powerset of V , asking each
+time if the current set is a clique.
+
+where I is the identity matrix. Note that the matrix A + 12 I is
+just A with the diagonal entries replaced by 12 . He showed
+that no instance of this optimization problem has spurious
+solutions, i.e. any maximizer x∗ of the objective function in
+(4) is a characteristic vector that corresponds to a maximum
+clique of G. Moreover, it holds that ω(G) = 12 (1 − g(x∗ ))
+where g is the objective function of (4).
+Given that constrained quadratic programming algorithms
+can under-perform in certain instances, a direct approach at
+solving (4) may not be ideal. In particular, the generality of
+these solvers does not allow them to take full advantage the
+structure of the matrix A + 12 I.
+Because of this, Bomze [8] also proposed a heuristic evolutionary algorithm for solving optimization problems of the
+form
+max xT M x
+(5)
+
+III. T HE STANDARD FORMULATION OF THE MCP
+Let G = (V, E) be a graph with adjacency matrix A. The
+standard discrete formulation of the Maximum Clique problem
+is the following:
+
+max n
+
+n
+X
+
+u∈{0,1}
+
+ui s.t. ui + uj ≤ 1 + aij ∀i 6= j
+
+i=1
+
+x∈∆
+
+IV. C ONTINUOUS FORMULATIONS OF THE MCP
+Throughout this chapter we let G = (V, E) be an arbitrary
+graph with A as its adjacency matrix and n = |V |. Motzkin
+et. al [6] showed that
+X
+1
+1 
+xi · xj =
+1−
+(2)
+max
+x∈∆
+2
+ω(G)
+{i,j}∈E
+
+Note that since {i, j} = {j, i}, then
+X
+
+xi · xj = 2
+
+n
+X
+
+xi xj aij = 2 · xT Ax
+
+i,j=1
+
+{i,j}∈E
+
+Thus (2) is equivalent to
+1
+max xT Ax = 1 −
+x∈∆
+ω(G)
+
+(3)
+
+which is a more convenient formulation.
+Note that the first-order, second-order and local optimality
+of (3) are polynomial-time verifiable [7]. Although (2) and (3)
+allows only to find the order of maximum clique, this approach
+has inspired a number of constraint optimization techniques
+that find a maximum clique for a given graph. We discuss
+them in the next subsections.
+
+where M is an arbitrary symmetric matrix. and then tailored
+it to work best when applied on (4).
+The algorithm is divided into two parts: first, a local
+maximum x0 for x 7→ xT M x, x ∈ ∆ is quickly generated
+and then the algorithm enters a loop where on each iteration
+the current approximation xn is updated in such a way that
+xn+1 is guaranteed to improve under the objective function.
+To the end of generating a local maximum of the objective
+function, Bomze considers the following dynamical systmes
+which operate on ∆
+
+M x(t) i
+xi (t + 1) = xi (t)
+(6)
+x(t)T M x(t)
+i = 1, . . . , n
+As pointed out by the author, (6) go by the name ‘replicator
+dynamics’ in theoretical biology, given that they are used
+to model the evolution of self-replicating entities over time
+a discrete time t. He showed that the solutions of (5) are
+stationary points (i.e. points for which xi (t) = xi (t + 1))
+of (6) — although the converse is not true — and devised an
+iterative algorithm that computes the stationary points of (6)
+by using different values for x(0) until a solution for (5) is
+found.
+In [9], this algorithm was improved by adding an annealing
+heuristic, which yielded better results in practice.
+
+B. Rank One Nonnegative Matrix approximation
+Belachew et al. [10] proposed an algorithm based on Rank
+One Non Negative Matrix approximations for the MCP. In
+their paper, they first show that for any d ≥ 0 the following
+optimization problem
+min F (u) = Md − uuT
+
+u∈Rn
+≥0
+
+2
+F
+
+(7)
+
+takes ω(G) as its optimal value. Moreover, if d ≥ n, the global
+minima of F can be converted to maximum cliques of G. That
+is, a global minimum u∗ of F is such that u∗ ∈ {0, 1}n and
+the set {i : ui = 1} ⊂ V is a maximum clique.
+Unlike (1), the formulation (7) is defined with a continuous
+objective function, so a wide range of numerical algorithms
+can be applied to solve it. Also, in contrast to (2) and (3) there
+is a clear correspondence between the optimal solution and a
+graph’s maximum clique.
+Note that the constraint in (1) is equivalent to ui · uj ≤
+aij ∀i 6= j. Also, if i = j then ui · uj ≤ 1. Therefore a
+solution in (1) is feasible iff uj · uj ≤ bij ∀i, j ∈ V where bij
+are the entries of the matrix B as per Definition 3.
+With this in mind, we can give the following intuitive
+explanation for the correctness of (7). The entry at the position
+i, j of Md −uuT is mij −ui ·uj and here we consider 2 cases.
+The first one is if bij = 0, then mij − ui · uj = −d − ui · uj
+which equals d + ui · uj in the absolute value, so minimizing
+the objective function makes d + ui · uj to ideally converge
+to d, and thus enforces that ui · uj = 0 = bij . The second
+case is when bij = 1, then mij − bij = 1 − uij , which in the
+minimum is 0 in the absolute value, and occurs only when
+ui · ub = 1 = bij . Because of this, a solution for (7) fulfills
+the condition listed in the previous paragraph and is therefore
+a clique.
+Belachew et al. [10] proposed an iterative algorithm using
+a gradient descent variant approach called projected gradient
+descent (the standard gradient descent method is of no use here
+because the feasible set is not Rn but Rn ≥0 ) that converges
+to u∗ . On their algorithm, the value of d is set to an initial
+value and increased on each iteration of the main loop since
+solving (7) is easy for small values on d and gets progressively
+harder as d increases. For instance if d = 1, then the
+finding the minima of F boils down to computing the eigen
+decomposition of Md .
+C. Regularization methods
+Hungerford et al. [11] studied the following optimization
+problem
+max xT Ax + Φ(x)
+(8)
+x∈∆
+
+where Φ : X → R is a C 2 and X can be any open superset of
+∆, where Φ must satisfy the following following conditions
+for every x ∈ X :
+(C1) Φ is convex at x
+(C2) k∇2 Φ(x)k2 < 2
+(C3) Φ is constant on the set
+
+P = x̃ ∈ ∆ : ∃σ ∈ Sn s.t. x̃i = xσ(i) , i = 1, . . . , n
+
+where Sn is the set of permutations over 1, . . . , n meaning
+that P is the set containing vectors whose components are the
+permutations x. They showed that if Φ is strictly convex, then
+there is a one-to-one mapping between the local optima of of
+(8) and the maximal cliques of the graph G. Note, for instance
+that for Φ(x) = 21 kxk22 we get (4) and for Φ ≡ 0 we get (3).
+V. D ISCUSSION
+We looked at a handful of approaches to solve the MCP
+by using algorithms that operate on continuous domains. The
+classical continuous formulation of the MCP proposed by
+Motzkin and Strauss has shown to have significant drawbacks
+in comparision to the other methods presented in the survey,
+most notably there is no correspondence between local solutions of (2) and cliques of G. This issue has been solved by
+Bomze, who proposed who study the optimization problem
+(4) that has no spurious solutions.
+The fact that the optmimal values of the objective functions
+in both (3) and (4) relate to ω(G) is not a coincidence, as
+Hungerford et al. showed that these two are special instances
+of a larger class of optimization problems.
+Since the constrained quadratic programming problem is
+NP hard, a number of algorithms have been devised to tackle
+(3) and its variants. Bomze proposed a heuristic algorithm
+based on replicator dynamics while Bechalew et al. proposed
+a gradient descent approach on (7). It is difficult to state the
+time complexity of these algorithms. As is often the case in
+numerics, iterative tools can have vastly different runtimes on
+minimal variations of the input, so they are best compared by
+experimental results. Unfortunately there are no results on the
+runtime of these approaches on the same data sets to the best
+of our knowledge.
+While the methods we considered in this survey yield good
+results in practice, the MCP remains a NP-hard problem and
+because of this there are instances in the approaches discussed
+here may under perform.
+VI. R ELATED W ORK
+The MCP is closely related to the weighted MCP, which
+asks for the clique with the greatest score in a weighted
+graph. Indeed, the MCP is a special case of the weighted MCP
+where all the edge weights are set to 1. The Motzkin-Straus
+formulation can be generalized to the weighted case [7]. Both
+(7) and the Rank One Nonnnegative Matrix approximation
+algorithm can be adapted to the weighted MCP [10].
+Although only continuous formulations have been discussed
+here, algorithms devised to solve the MCP that operate on
+the graph directly have also been studied extensively, for an
+overview of such algorithms we refer to [3].
+A graph’s spectrum, i.e. the set of the eigenvalues of its
+adjacency matrix, can be used to provide upper and lower
+bounds for the maximum clique size of a graph. These bounds
+can be used as heuristics on the methods described in this
+text. [12] provides polynomial time computable bounds for
+the maximum clique size.
+
+In this survey we have sen that some MCP solvers are special cases of general quadratic programming solvers. Methods
+for quadratic programming have been studied extensively as
+they make appearances in many areas of Computer Science.
+For a survey on quadratic programming we refer to [13].
+Because the MCP is NP-complete, it related to a vast
+number of problems that are thought to be intractable. Among
+these, the Maximum Independent Set problem is of particular
+interest, since it is easy to see that the maximum cliques of a
+graph G coincide with the maximum independent sets in G’s
+complementary graph Gc . Hence, many algorithms devised to
+solve the Maximum Independent Set problem can be adapted
+with minimal work into a maximum clique finding algorithm.
+Developments on the Maximum Independent Set problem can
+be found in [14]. The Maximum Independent Set problem does
+also have a continuous quadratic programming formulation
+[15].
+R EFERENCES
+[1] N. Rhodes, P. Willett, A. Calvet, J. B. Dunbar, and C. Humblet, “Clip:
+similarity searching of 3d databases using clique detection,” Journal of
+chemical information and computer sciences, vol. 43, no. 2, pp. 443–
+448, 2003.
+[2] I. M. Bomze, M. Budinich, P. M. Pardalos, and M. Pelillo, “The
+maximum clique problem,” in Handbook of combinatorial optimization,
+pp. 1–74, Springer, 1999.
+[3] P. M. Pardalos and J. Xue, “The maximum clique problem,” Journal of
+global Optimization, vol. 4, no. 3, pp. 301–328, 1994.
+[4] R. M. Karp, “Reducibility among combinatorial problems,” in Complexity of computer computations, pp. 85–103, Springer, 1972.
+[5] J. Hastad, “Clique is hard to approximate within n1− ,” in Proceedings
+of 37th Conference on Foundations of Computer Science, pp. 627–636,
+IEEE, 1996.
+[6] T. S. Motzkin and E. G. Straus, “Maxima for graphs and a new proof of
+a theorem of turán,” Canadian Journal of Mathematics, vol. 17, pp. 533–
+540, 1965.
+[7] L. E. Gibbons, D. W. Hearn, P. M. Pardalos, and M. V. Ramana, “Continuous characterizations of the maximum clique problem,” Mathematics
+of Operations Research, vol. 22, no. 3, pp. 754–768, 1997.
+[8] I. M. Bomze, “Evolution towards the maximum clique,” Journal of
+Global Optimization, vol. 10, no. 2, pp. 143–164, 1997.
+[9] I. M. Bomze, M. Budinich, M. Pelillo, and C. Rossi, “Annealed
+replication: a new heuristic for the maximum clique problem,” Discrete
+Applied Mathematics, vol. 121, no. 1-3, pp. 27–49, 2002.
+[10] M. T. Belachew and N. Gillis, “Solving the maximum clique problem
+with symmetric rank-one non-negative matrix approximation,” Journal
+of Optimization Theory and Applications, vol. 173, no. 1, pp. 279–296,
+2017.
+[11] J. T. Hungerford and F. Rinaldi, “A general regularized continuous formulation for the maximum clique problem,” Mathematics of Operations
+Research, vol. 44, no. 4, pp. 1161–1173, 2019.
+[12] H. S. Wilf, “Spectral bounds for the clique and independence numbers
+of graphs,” Journal of Combinatorial Theory, Series B, vol. 40, no. 1,
+pp. 113–117, 1986.
+[13] J.-S. Pang, “Methods for quadratic programming: A survey,” Computers
+& Chemical Engineering, vol. 7, no. 5, pp. 583–594, 1983.
+[14] G. J. Woeginger, “Exact algorithms for np-hard problems: A survey,” in Combinatorial optimization—eureka, you shrink!, pp. 185–207,
+Springer, 2003.
+[15] W. W. Hager and J. T. Hungerford, “Continuous quadratic programming
+formulations of optimization problems on graphs,” European Journal of
+Operational Research, vol. 240, no. 2, pp. 328–337, 2015.
+
+SEMINAR SCIENTIFIC WRITING, FALL 2023
+
+1
+
+Distributed Computation of Pi
+Department of Mathematics and Computer Science
+University of Basel
+Basel, Switzerland
+
+Abstract—The decimal representation of the irrational number
+Pi is infinite and can only be approximated. Recently, there
+has been an ongoing competition to compute as many digits as
+possible. All of these record-breaking attempts have been made in
+a single-node environment with limited capacity. In a distributed
+environment, the computation would scale better as more and
+more nodes could be added. The drawback is the increased
+communication cost. We show that the distributed computation
+of Pi is possible by implementing a workload distribution scheme.
+We evaluate the performance of our algorithm by measuring the
+execution time in an experimental setup. The results indicate
+a performance gain with multiple nodes compared to using a
+single CPU. The effect of communication overhead appears to
+be negligible.
+
+I. I NTRODUCTION
+The mathematical constant Pi (π) is irrational, which means
+that it cannot be represented as a fraction of two whole
+numbers. As a consequence, the decimal representation of
+π neither ends nor enters a continuously repeating pattern
+and can therefore only be approximated. The race for the
+most accurate π has seen some remarkable results recently. In
+August 2021, the DAViS-team at the UAS Grison computed
+62.8 trillion digits.1 The record did not stand for more than a
+year, when Iwao increased the number of known digits to 100
+trillion.2
+
+A. Motivation
+Both records used a software called γ-cruncher.3 It runs
+effectively on shared memory, but is not designed to work in a
+distributed environment. Such systems have not one but many
+nodes without direct access to each other’s local memory.
+Compared to using a single node with limited processing
+power, a distributed approach would scale better. Since γcruncher is not suitable, a different algorithm must be written
+to work in a distributed architecture. When using two or
+more nodes without shared memory, there is a need for
+communication between them. Sending messages between
+nodes introduces some overhead. We expect this to have a
+limiting effect on the potential speedup.
+1 https://www.fhgr.ch/en/themenschwerpunkte/applied-future-
+
+technologies/davis-centre/pi-challenge/ (accessed Dec. 19, 2023)
+2 https://cloud.google.com/blog/products/compute/calculating-100-trillion-
+
+B. Contribution
+This article presents a way to use a computing cluster to
+compute π. We show means of distributing the workload
+among the participating workers using the Python programming language. To enable communication between the workers, we utilize mpi4py explained in [1]. The efficiency of the
+algorithm is tested by measuring the execution time through a
+series of experiments. By calculating at most 40 000 digits of π
+with different numbers of nodes, we evaluate the performance
+degradation caused by the communication overhead compared
+to computing with a single CPU. The results indicate that
+the impact of the additional communication required in a
+distributed environment is negligible.
+It is worth noting that we have no intention of breaking
+any records. Such an achievement would require the use of a
+compiled language, such as C or C++. Python is interpreted,
+i.e. the source code is converted directly into byte code, which
+slows down the execution. Our work focuses on the feasibility
+of a distributed implementation and does not cover any further
+optimizations.
+C. Outline
+The rest of this article is organized as follows. The necessary
+background information is given in Section II. Section III
+provides an overview of existing approaches. The modules
+used together with our workload distribution scheme are
+explained in Section IV. Section V describes the experimental
+setup before we present and discuss the results in Section VI.
+Finally, Section VII concludes the paper.
+II. BACKGROUND
+In this section, we provide prior knowledge necessary to
+understand the research. Besides providing some details about
+the computing cluster, we present a formal description of the
+formula employed to approximate π.
+A. The computing cluster
+The miniHPC is a computing cluster maintained by the High
+Performance Computing group in our department.4 It has a
+total of 30 nodes. For our purposes, only the 22 compute
+nodes with the Xeon E5-2640v4 CPUs are of interest. The
+schematic diagram of a node is illustrated in Fig. 1. Each
+node contains two sockets, each with 1 CPU holding 10
+
+digits-of-pi-on-google-cloud (accessed Dec. 19, 2023)
+3 http://www.numberworld.org/y-cruncher/ (accessed Dec. 19, 2023)
+
+4 https://hpc.dmi.unibas.ch/research/minihpc/ (accessed Dec. 19, 2023)
+
+SEMINAR SCIENTIFIC WRITING, FALL 2023
+
+Socket 2
+
+CPU
+Core 1
+
+Core 2
+
+Core 9
+
+Core 10
+
+Intersocket
+Connection
+
+CPU
+Local Memory
+
+Socket 1
+
+Local Memory
+
+Node
+
+2
+
+Core 1
+
+Core 2
+
+Core 9
+
+Core 10
+
+Fig. 1. Schematic diagram of 1 compute node available on the miniHPC. Each node has two sockets, each equipped with 1 CPU with 10 cores and local
+memory. In total, the cluster offers 22 such compute nodes connected by a 100 GBit/s network.
+
+cores and local memory. The 22 nodes are connected by a
+100 GBit/s network. Of importance for our work, the CPUs do
+not have direct access to each other’s memory. They need some
+means of exchanging information. In our case, this means both
+intersocket communication and transfer between nodes.
+B. The Chudnovsky series
+The history of calculating digits of π dates back thousands
+of years. A very detailed list of historical events can be found
+in [2]. All the recent records have been made possible with
+the Chudnovsky series, a hypergeometric representation of the
+number π introduced in [3]. The simplified form, as found
+in [4, p. 1] or [5, p. 53], reads as follows:
+∞
+
+X (−1)k (6k)!(13 591 409 + 545 140 134k)
+1
+= 12 ·
+π
+(3k)!(k!)3 640 3203k+3/2
+
+(1)
+
+k=0
+
+The formula is highly convergent, adding on average 14.18
+digits to π per iteration. Details on the derivation of the
+convergence rate can be found in [6, p. 44]. We excluded
+the fractional power in the denominator from the infinite sum,
+since it is independent of k, and reformulated to replace the
+fractional power:
+12
+12
+√
+=
+3/2
+640 320
+640 320 · 640 320
+1
+√
+=
+53 360 · 640 320
+√
+(2)
+10 005
+√
+√
+=
+53 360 · 640 320 · 10 005
+√
+10 005
+=
+4 270 934 400
+The final formula for π that we use for our algorithm is
+given in Equation (3). As each iteration adds 14 digits to π,
+the upper bound for k depends solely on the desired number
+of digits we want to compute.
+√
+1
+10 005
+=
+π
+4 270 934 400
+∞
+X
+(−1)k (6k)!(13 591 409 + 545 140 134k)
+·
+(3k)!(k!)3 640 3203k
+k=0
+
+(3)
+
+III. R ELATED W ORK
+Several attempts have been made to calculate many digits
+of π. The most famous one is γ-cruncher mentioned above.
+Starting as a school project, it has become the main software
+for computing record-braking numbers of π-digits. It is designed for shared memory architectures and is not suitable for
+our purposes. The same applies for the work in [4]. Here,
+2 700 billion digits of π were calculated on a single desktop
+computer. Like in γ-cruncher, a recursive version of the Chudnovsky series with binary splitting was used. The latter is a
+technique to speed up the numerical evaluation of a series with
+rational terms. This contrasts with our implementation, which
+is based on term-by-term summation. The main advantage of
+binary splitting is the possibility to use multi-threading. Parts
+of the recursion are distributed across different cores of the
+CPU. Cores on a single CPU share memory, so this method
+is not suitable for distributed computation.
+There are examples that use a distributed approach to computing π. An early project was PiHex.5 Another representative
+case can be found in [7]. Both have in common that not all
+digits, but a specific digit of π was computed. The goal is
+therefore different from our objective. Instead of using the
+Chudnovsky series, they used BBP-type formulas, named after
+Bailey, Borwein and Plouffe, first introduced in [8].
+An indication of the speedup achievable with a distributed
+approach is given by Ha in his student project.6 The compute cluster was homemade with four Raspberry Pis. Unlike
+our implementation, π was computed using a Monte-Carlo
+approximation. The experiments showed an improvement in
+execution time of almost 4 when using 16 cores instead of
+only 4. The drawback is that the Monte-Carlo approximation
+is not suitable for determining π with high precision. As shown
+in [9], 10 000 Monte-Carlo samples need to be generated to
+calculate the first 2 digits of π.
+IV. M ETHODS
+In this section, we will detail the approaches and techniques
+used in our study. Along with necessary modules and the
+5 https://wayback.cecm.sfu.ca/projects/pihex/index.html
+
+(accessed Dec. 19,
+2023)
+6 https://digitalcommons.mtech.edu/grad rsch/198/ (accessed Dec. 19, 2023)
+
+SEMINAR SCIENTIFIC WRITING, FALL 2023
+
+3
+
+4.
+1.
+
+2 897
+3.
+3.
+
+3.
+
+3.
+
+1.
+
+2.
+
+4 000
+
+965
+
+3 505
+
+1 930
+
+2 800
+
+Execution time (s)
+
+f (k) = −1.21 × 10−5 · k 2 + 4.83 × 10−8 · k 3
+
+Number of iterations
+Fig. 2. Empirical execution time of the Chudnovsky summation given the
+number of iterations of k along with the fitted function. The fitted function
+is defined as f (k) = −1.21 × 10−5 · k2 + 4.83 × 10−8 · k3 , where the
+parameters were estimated using nonlinear regression.
+
+workload distribution, we discuss the communication primitives implemented.
+A. The precision problem
+In computers, decimal numbers are represented with a
+floating decimal point. This raises the question of precision
+and rounding errors. In fact, using the IEEE standard for
+floating-point numbers as defined in [10], the precision of
+a decimal number is controlled by the 52 bits in the significant field, resulting in a maximum decimal precision of
+16 digits. To be able to compute many digits of π, we
+use the decimal module, which provides arbitrary precision
+floating-point arithmetic.7
+B. Workload distribution
+We achieve parallelism by allocating parts of the sum in
+Equation (3) to different workers. In the context of MPI these
+are called ranks. The simplest way is to divide the work
+equally among all the processors involved. For example, with
+a total number of 2 000 iterations and 5 MPI ranks, each gets
+400. However, first experiments pointed out that this does not
+lead to a balanced workload. The reason is the runtime of
+the Chudnovsky summation. In Fig. 2 we plotted the time in
+seconds measured when running the first 5 000 iterations of k.
+We used nonlinear regression to find the function that maps k
+to the execution time:
+f (k) = −1.21 × 10−5 · k 2 + 4.83 × 10−8 · k 3
+
+(4)
+
+Instead of distributing k evenly among the workers, we
+allocate k so that the execution time is similar on each rank.
+The necessary steps are visualized in Fig. 3 for a simple
+example with 3 workers and 4 000 iterations:
+1. We estimate the execution time for 4 000 iterations with
+Equation (4) to be 2 897 seconds.
+7 https://docs.python.org/3/library/decimal.html (accessed Dec. 19, 2023)
+
+Fig. 3. Visualization of the steps involved to determine the workload for
+each rank to have similar execution time given 4 000 iterations and 3 workers.
+
+2. The total time is divided into as many parts as there are
+workers. Using integer division in our example results in
+965 and 1 930 seconds.
+3. Treating these values as f (k), we solve Equation (4) for
+k using Python’s scipy module.
+4. Together with the start 0 and the last iteration 4 000, the
+computed values define the lower and upper bounds for
+the Chudnovsky sum on each of the 3 workers. In our
+case, worker 1 runs k from 0 to 2 799, worker 2 computes
+the sum between 2 800 and 3 504, and worker 3 handles
+iterations 3 505 to 4 000.
+This scheme works well for large workloads. In cases
+where we want to compute bounds for a few digits with
+many workers, the method fails. Multiple workers do not get
+assigned iterations. The problem is the flatness of our fitted
+function for small k. Solving for k returns zero for short
+execution times. To account for this, we evenly distribute the
+iterations to 25% of the participating workers and use the
+described procedure for the rest.
+C. Algorithm
+Our algorithm has 4 stages: Computing the iteration bounds
+and the Chudnovsky partial sum on each rank, waiting for
+other workers to finish, combining the result, and finalizing
+π with Equation (3) including a verification of the outcome.
+The results are collected by utilizing allreduce, a collective
+communication primitive provided by mpi4py. The command
+sums the values from each rank and stores the result on each
+rank. Thus, each worker has access to the total Chudnovsky
+sum and can eventually compute π. To check the correctness
+of our implementation, we downloaded the first 50 million
+known digits of π.8 This allows us to verify the final π by
+comparing the computed digits against the true ones.
+V. E XPERIMENTS
+To evaluate our implementation, we conducted some experiments. The main question is whether our implementation is
+8 https://www.angio.net/pi/digits.html (accessed Dec. 19, 2023)
+
+SEMINAR SCIENTIFIC WRITING, FALL 2023
+
+4
+
+TABLE I
+D ESIGN OF FACTORIAL EXPERIMENTS , RESULTING IN A TOTAL OF 300 EXPERIMENTS .
+
+Factor
+
+Value
+
+Properties
+
+Application
+
+Compute π distributed
+
+Number of digits:
+10 000, 20 000, 40 000
+
+Metric
+
+Algorithm stage performance
+
+Execution time (s)
+
+Hardware
+
+22 nodes, each with 2 CPU Xeon E5-2640v4
+CPU: 2.4 GHz, 10 cores, 64 GB RAM, 25 MB L3 cache
+
+Software
+
+Operating system: CentOS 7.9
+Queing system: Slurm 22.05.7
+
+Nodes
+
+1, 2, 4, 8, 16
+
+CPUs per node
+
+1, 2
+
+Cores per CPU
+
+1
+
+Repetitions
+
+10
+
+Computing system
+
+Resources
+
+Validity
+
+faster when using multiple nodes compared to our baseline of
+using only one CPU. The hypothesis is that the performance
+gain will diminish due to the increased communication overhead when using many nodes. To evaluate performance, we
+measure the time in seconds it takes to complete each of the
+stages described in the previous section.
+The design of factorial experiments with their values and
+properties is presented in Table I. Everything is done on the
+miniHPC. We computed π with 10 000, 20 000, and 40 000
+digits. In total, there are 22 nodes available, but we did not
+use more than 16 at a time. Since each node has two sockets,
+we ran the algorithm with 1 or 2 ranks on a single node.
+To increase the validity of our experiments, we repeated each
+factor combination 10 times.
+VI. R ESULTS AND D ISCUSSION
+The results show that our implementation benefits when
+executed in a distributed fashion. The speedup achieved when
+using multiple nodes compared to the single-CPU baseline
+experiment is shown in Fig. 4. The speedup was calculated
+from the average total execution time over the 10 repetitions
+of each parameter configuration. In the case depicted, only one
+rank was used on each node. From the graph, we can observe
+that computing 40 000 digits with 16 nodes was 13.4 times
+faster than the baseline. This implies that our implementation
+benefits from distributed execution.
+Contrary to our hypothesis, the communication overhead
+does not seem to be a major issue. Otherwise, the plotted
+line would become flatter as the number of nodes increases.
+However, the drop in speedup when computing 10 000 digits
+with 16 nodes is cause for concern. To analyze this behavior in
+more detail, we plotted the execution time for the 4 stages of
+our algorithm in Fig. 5. The measured seconds for combining
+the partial sums and finalizing π are added together. The small
+heights of the bars indicate that these two stages account for a
+tiny fraction of the total time. In addition, the computation of
+the Chudnovsky sums on each rank benefits from being done
+in parallel, resulting in a decreasing duration.
+What matters is the time the nodes spend waiting until the
+last rank has calculated its partial sum. In an ideal world with
+
+Fig. 4. The speedup of the average execution time over 10 repetitions when
+using multiple nodes, with 1 rank on each node, for different numbers of
+computed digits of π. The speedup is defined as the ratio of the execution
+time taken on many nodes to the time measured on one node. A value of 2
+means twice as fast.
+
+perfectly distributed workloads, this should be short. However,
+with 16 nodes, the average wait time was greater than the
+actual computation time. A similar pattern was observed when
+using both CPUs on each node. With 8 or 16 nodes, the
+Chudnovsky summation is then divided into 16 or 32 parts.
+We noticed a speedup loss for 10 000 digits with 16 ranks
+as well as for 20 000 digits with 32 ranks. In both cases, the
+wait time was longer than the computation time. This behavior
+occurs when processing a small workload with many nodes.
+Our solution to this very problem of the workload distribution
+scheme is not efficient.
+VII. C ONCLUSION AND F UTURE W ORK
+In this study, we showed how the computation of π can
+be distributed across a computing cluster. By analyzing the
+runtime behavior of the Chudnovsky series, we found a way
+to distribute the computation of the Chudnovsky sum among
+multiple nodes. The results of our experiments indicated that
+our implementation benefits from distributed execution. When
+
+SEMINAR SCIENTIFIC WRITING, FALL 2023
+
+5
+
+distribution of the workload to 25% of the workers. On the
+other hand, we do not know which rank is responsible for the
+imbalance. Currently, we only collect the average time over
+all the ranks involved. The individual execution time of each
+rank is measured, but not reported. Knowing the individual
+wait times would allow us to adjust our algorithm to achieve
+a more balanced workload distribution.
+R EFERENCES
+
+Fig. 5. The average execution time over 10 repetitions for the three algorithm
+steps for different numbers of nodes when computing 10 000 digits of π. The
+95% confidence interval is indicated by the black lines at the top of each
+bar. The confidence intervals are tight because there was little variation in the
+measured time between repetitions.
+
+computing 40 000 digits with 16 nodes, the achieved speedup
+was 13.4. Against our hypothesis, the communication overhead
+did not affect the performance gain. However, we observed a
+reduction in the speedup when computing 10 000 digits with
+16 ranks. Our algorithm lacks the ability to balance small
+workloads across many nodes. Despite this shortcoming, we
+conclude that our work has successfully demonstrated that π
+can be computed in a distributed fashion.
+A more detailed analysis is required to determine the
+inefficiency of our workload distribution scheme. On the
+one hand, we know that the problem is caused by the even
+
+[1] L. Dalcin and Y.-L. L. Fang, “mpi4py: Status update after 12 years of
+development,” Comput. Sci. Eng., vol. 23, no. 4, pp. 47–54, July/Aug.
+2021, doi: 10.1109/MCSE.2021.3083216.
+[2] R. P. Agarwal, H. Agarwal, and S. K. Sen, “Birth, growth and computation of pi to ten trillion digits,” Adv. Differ. Equ., Apr. 2013, Art. no.
+100 (2013), doi: 10.1186/1687-1847-2013-100.
+[3] D. V. Chudnovsky and G. V. Chudnovsky, “The computation of classical
+constants,” Proc. Natl. Acad. Sci. USA, vol. 86, no. 21, pp. 8178–8182,
+Nov. 1989. [Online]. Available: http://www.jstor.org/stable/34831
+[4] F. Bellard, “Computation of 2700 billion decimal digits of pi using
+a desktop computer,” Feb. 2010. Accessed: Dec. 19, 2023. [Online].
+Available: https://bellard.org/pi/pi2700e9/pipcrecord.pdf
+[5] D. H. Bailey, P. B. Borwein, J. M. Borwein, and S. Plouffe, “The
+quest for pi,” Math. Intell., vol. 19, pp. 50–56, Dec. 1997, doi:
+10.1007/BF03024340.
+[6] L. Milla, “A detailed proof of the chudnovsky formula with means of
+basic complex analysis,” Mar. 2021, arXiv:1809.00533v6.
+[7] T.-W. Sze, “The two quadrillionth bit of pi is 0! distributed computation
+of pi with apache hadoop,” in 2010 IEEE Int. Conf. Cloud Comput.
+Technol. Sci., 2010, pp. 727–732, doi: 10.1109/CloudCom.2010.57.
+[8] D. H. Bailey, P. B. Borwein, and S. Plouffe, “On the rapid computation
+of various polylogarithmic constants,” Math. Comput., vol. 66, no. 218,
+pp. 903–913, Apr. 1997, doi: 10.1090/S0025-5718-97-00856-9.
+[9] R. Sharma, P. Singhal, and M. K. Agrawal, “Application of monte-carlo
+simulations in estimation of pi,” IOP Conf. Ser.: Mater. Sci. Eng., vol.
+1116, 2021, Art. no. 012130, doi: 10.1088/1757-899X/1116/1/012130.
+[10] IEEE Standard for Floating-Point Arithmetic, IEEE Standard 754-2019
+(Revision of IEEE 754-2008), 2019.
+
+Optimizing CNN-Based Classification for Yoga Posture
+Recognition on Small Datasets
+
+December 2024
+Abstract
+Learning deep neural networks affords a vast amount of high-quality data, which often is not
+available. Limited data has a big impact on model performance and is one of the principal factors
+why these models are not applied in areas where they could be helpful. Various methods have been
+developed to minimize the amount of data required. In this paper, we analyze the impact of some
+of these methods (data augmentation, dropout, and transfer learning) on a simple image recognition
+dataset focused on yoga posture recognition. Our goal is to understand how these methods should
+be applied and how much they can improve results. We found that all methods lead to improved
+performance, with transfer learning yielding the most significant results.
+
+1
+
+Introduction
+
+In various fields (such as biology and medicine), complex data often is not understood fully. Recent
+studies have shown that there is a lot of potential for the usage of deep neural networks in these fields
+[3]. Unfortunately, these models require a vast amount of data. Collecting high-quality data reviewed by
+clinicians is difficult and expensive [4]. This is why, until now the usage of deep learning techniques has
+only become popular in areas where the data is available. Ching [5] highlights that numerous applications
+have yet to fully leverage the potential of deep learning. Gaining deeper insight into these areas through
+deep learning could offer significant advantages, such as improving the development of treatments. To
+unlock the remaining potential of deep learning, several innovative techniques have been invented aimed
+at addressing the issue of data scarcity. These methods focus on reducing the amount of data needed for
+efficient training. Even though the problem of data scarcity cannot be solved fully, these methods help
+to expand the applicability of deep learning to a broader range of domains.
+The objective of this paper is to compare three different techniques to improve results when having
+limited data available. To focus on the impact of the different techniques rather than the complexity
+of the problem, we work with a simple image classification problem for yoga posture recognition. As a
+benchmark, we use a simple convolutional neural network with three convolutional layers. We investigate
+how data augmentation, dropout, and transfer learning (MobileNetV2) improve results in terms of accuracy (correctly classified images) on the validation dataset. We work with two small datasets of similar
+overall size but with different numbers of postures to be recognized: 1. 738 images, 5 postures 2. 877
+images, 14 postures. These datasets were chosen because data scarcity becomes more challenging when
+fewer images per class are available. By using different datasets we want to explore how the different
+techniques perform under different conditions.
+To provide some theoretical background, we start with a brief overview of existing literature on the
+different techniques (data augmentation, dropout, transfer learning) that we want to use. After, we give
+an overview of the methods used, including data preparation, a description of the basic CNN, how the
+different techniques are implemented, and which results are used to compare our models. In Section 4
+we present our main results. After, in Section 5 we explore them further. Finally, in Section 6 we finish
+with our main conclusions.
+
+1
+
+2
+
+Related Work
+
+2.1
+
+Data augmentation
+
+When limited data is available, data augmentation offers the possibility to increase the number of training
+samples by creating new images by slightly altering the existing ones. To do that, plausible transformations must be defined, which varies depending on the specific dataset. In Shorten [6] various image
+transformations for computer vision tasks using deep convolutional neural networks were presented. For
+example: images were adapted using geometric transformations (e. g., flipping, rotation, shifting to
+the left or right, noise injection) or by combining images (taking averages over pixels). While the first
+example seems intuitive (flipping, rotating, or shifting an image seems like a real-world variation that
+could happen), the second does not, but still could be developed into an effective augmentation strategy.
+In Wong et al. [7] the benefits of data augmentation have been investigated on various models used
+on the MNIST database (handwritten digit dataset). They have shown that increasing the number of
+samples with data augmentation improves performance and reduces overfitting.
+
+2.2
+
+Dropout
+
+When training complex models on small datasets overfitting is a common problem. This issue can be
+reduced by introducing dropout into the neural network. The main concept behind dropout is to drop
+a predefined number of arbitrary units during training. By doing this the network cannot rely too
+heavily on single neurons and is forced to learn a more robust representation. Srivatava et al. [8] have
+used dropout in a broad selection of applications (e. g., digit recognition, speech recognition, document
+classification) and have shown that dropout can improve results across all domains.
+
+2.3
+
+Transfer Learning
+
+In transfer learning, we leverage the possibility of using knowledge from pretrained models used in
+similar fields to improve performance and decrease the amount of data required. In the case of image
+recognition, several publicly available pretrained neural networks already exist which can be fine-tuned
+for a new specific problem. In Kim et al. [9] the fundamental concept is described as follows: the early
+layer weights from a neural network trained on a general image classification problem can be reused
+for a new task. For example, by adapting and training only the last two layers for a specific task, the
+pretrained features can be effectively utilized. The concept can be compared to how humans can learn
+an instrument (e. g., piano) faster if they already know how to play another instrument (e. g., violin).
+In Zhuang et al. [10] 20 different transfer learning models were used on different datasets. Their findings
+indicate that, even though transfer learning has the potential to improve performance, the selection of
+an appropriate transfer learning model for each application is crucial to benefit from a pretrained model.
+
+3
+
+Methods
+
+3.1
+
+Datasets
+
+To evaluate the impact of the methods discussed above, we conduct experiments on two different datasets.
+This project aims to analyze whether the described techniques perform better or worse as data scarcity
+increases. While both contain the same amount of images in total, the first one only contains 5 postures and the second one 14. The second dataset not only contains fewer images per posture but also
+exhibits uneven distribution, where some postures have significantly more images than the others. This
+phenomenon is commonly referred to as class imbalance.
+3.1.1
+
+Dataset 1: Yoga Poses Dataset
+
+According to the description on kaggle, Dataset 1 “Yoga Poses Dataset” [1] was generated by scraping
+with API key. Due to the autonomous methodology, various pictures appear twice or have been wrongly
+classified. To avoid model confusion, we deleted wrongly classified images manually and deleted images
+appearing twice automatically.
+
+2
+
+Posture
+Downdog
+Warrior 2
+Goddess
+Tree
+Plank
+Total
+
+Remaining Images
+182
+151
+144
+132
+129
+738
+
+Table 1: Dataset 1 - Number of remaining images per posture
+3.1.2
+
+Dataset 2: Yoga Posture Dataset
+
+Dataset 2, known as the “Yoga Posture Dataset” [2] is available on kaggle and consists of 48 postures.
+To minimize complexity and computational load, we limited our analysis to 14 postures of varying sizes.
+The smallest class contains 12 images, while the largest has 85.
+Posture
+Garudasana
+Bakasana
+Balasana
+Baddha Konasana
+Bitilasana
+Adho Mukha Svanasana
+Malasana
+Halasana
+Camatkarasana
+Dhanurasana
+Eka Pada Rajakapotasana
+Hanumanasana
+Savasana
+Ashtanga Namaskara
+Total
+
+Remaining Images
+85
+84
+79
+78
+94
+73
+72
+71
+62
+54
+53
+41
+19
+12
+877
+
+Table 2: Dataset 2 - Number of remaining images per posture and total
+
+3.2
+
+Basic Model Architecture and Experimental Setup
+
+As a benchmark we use a CNN architecture, which is kept as simple as possible to reduce computational
+load. The architecture is given as follows:
+• three convolutional layers (32, 64, and 128 filters) with relu activation function,
+• maxPooling after every convolutional layer,
+• two dense layers in the end with relu and softmax activation respectively.
+To reduce computational load, images are downsized to (64, 64) pixels before training.
+
+3.3
+
+Variations
+
+Dropout was introduced by inserting dropout layers after each pooling layer and one just before the
+final output. Within the convolutional layers, we used a dropout rate of 0.3, meaning that 30% of units
+are set to zero at each update during training. For the last dropout layer (before the final output) we
+applied a 0.5 dropout rate. These rates were selected through trial and error. If the rate is chosen too
+small, regularization is minimal, and overfitting may still occur. Conversely, if the rate is very high, the
+model may have problems finding a solution. In Salehin et al.[11] this trade-off is discussed in greater
+detail.
+
+3
+
+For data augmentation, we used various adaptations of images: a small rotation between ± 15
+degrees to simulate slight changes in camera angle, a zoom range up to 20% to mimic changes in distance between the camera and the object, a horizontal flip to include different orientations (left, right)
+of postures. During each training epoch, a new augmented picture (based on a random combination of
+adaptions described above) is generated for each original image.
+For transfer learning, we used the pretrained MobilenetV2 network [12]. We froze all layers except
+the last two and added two dense layers at the end. During training, we faced a well-known phenomenon
+in transfer learning called “catastrophic forgetting”, which describes the forgetting of pretrained knowledge when updating layers. This happens when pretrained weights get overwritten rather than slightly
+updated. To avoid that, a smaller learning rate was introduced. Furthermore, by choosing the same
+image input size as in our other models (64, 64) we got poor results because the pretrained model was
+trained on bigger image sizes (224, 224). This emphasizes the related work discussed in Subsection 2.3,
+meaning that by changing the input size of images in the transferred domain, the pretrained weights are
+worthless in some cases. Thus, to get meaningful results we increased image size to (224, 224) for our
+transfer learning models.
+
+3.4
+
+Performance Metrics
+
+For all our models we use sparse categorical crossentropy function as a loss function. This loss function
+is a common choice for classification problems, where each class is mutually exclusive.
+To improve the robustness of our models’ performance and prevent overfitting, we use cross-validation.
+As discussed in Berrar [13], cross-validation is a well-known method, to address the above mentioned
+challenges. In this project, we use k-fold cross-validation. This method starts with the partition of the
+dataset into k subsets (D1 , D2 , ..., Dk ), of approximately equal size. After, we train the model k-times:
+for each i ≤ k we train the model Mi by using the subsets Di with i ̸= 1 as the training set. The subset
+Di is retained as a validation set. Validation accuracy is defined as the proportion of images within the
+valuation dataset that is classified correctly. The overall validation accuracy is computed as the mean of
+the validation accuracies across all folds. To balance computational efficiency and model performance,
+we set k = 5 for all our models, although 10-fold cross-validation is more often applied in practice.
+
+4
+
+Results
+
+As expected, the Basic CNN yields lower accuracy for Dataset 2 compared to Dataset 1. All applied
+techniques improved performance compared to the Basic CNN on both datasets. Among these, dropout
+had the smallest improvement, followed by data augmentation. The best results were achieved through
+the use of transfer learning. Interestingly, the combination of transfer learning, dropout, and data
+augmentation did not result in better performance than using transfer learning alone. Although the
+improvements for both datasets appear similar, the relative improvement on Dataset 2 was greater than
+that for Dataset 1.
+Model
+Basic CNN
+Basic CNN with Data Augmentation
+Basic CNN with Dropout
+Transfer Learning
+Transfer Learning with Data Augmentation and Dropout
+
+Dataset 1
+Accuracy (%)
+77.23
+84.00
+83.67
+94.85
+94.85
+
+Dataset 2
+Accuracy (%)
+64.77
+73.88
+65.56
+84.50
+83.24
+
+Table 3: Results for Datasets 1 and 2
+In Figure 2, we observe the development of training and validation accuracy over epochs for all
+models on Dataset 1. All values represent the average across all five folds. Note that the number of
+epochs varies between models, as training was stopped when no more improvements were observed. As
+expected, without using any regularization technique, the Basic CNN tends to overfit, resulting in a
+training accuracy of 100%, while validation accuracy plateaus below 80%. In contrast, the other models
+do not exhibit significant signs of overfitting. Interestingly, the dropout technique leads to even better
+4
+
+performance for the validation accuracy than training accuracy. This is due to the fact, that as described
+in Subsection 2.2, during training, dropout randomly deactivates units, while during validation the full
+network is used for predictions. Additionally, the transfer learning models learn extremely quickly requiring only two epochs to get results that do not improve after - compared to the other models.
+Similar trends are observed for Dataset 2, these results can be found in the Appendix.
+
+(a) Basic CNN
+
+(b) Basic CNN with Data Augmentation
+
+(c) Basic CNN with Dropout
+
+(d) Transfer Learning
+
+(e) Transfer Learning with Data Augmentation and
+Dropout
+
+Figure 1: Training and testing accuracy per epoch for each model on Dataset 1
+
+5
+
+Discussion
+
+Our results show that all discussed techniques lead to improvements in performance and a reduction
+in overfitting. The best performance was achieved using transfer learning, which compared to the Basic CNN, resulted in a relative improvement of 22.81% and 30.46% on Dataset 1 and 2, respectively.
+Interestingly, the combination of all techniques did not result in further improvement of performance.
+However, due to the limited time available for this project and restricted access to more complex models
+(due to computational constraints), results should be viewed with some caution.
+
+5
+
+The primary focus of this project was to explore how different techniques could improve performance,
+rather than to optimize a classification model specifically for yoga posture datasets. As a result, our
+benchmark, the Basic CNN architecture, as well as all other models, could likely be improved by adding
+more filters, layers, or experimenting with different parameters. Additionally, reducing image size can
+have an impact on results, as shrinking images leads to the loss of important information. These simplifications may have influenced the observed improvements. Therefore, further research is needed to explore
+how the basic architecture can be enhanced, as well as to evaluate the impact of various modifications,
+such as different parameters and additional augmentations on the discussed techniques. While we used
+cross-validation with a validation set, an additional separate testset could provide more reliable results.
+Moreover, we did not account for computational load in this analysis. Since transfer learning requires
+significantly more time per epoch, this factor should be considered when comparing different techniques.
+During training, we observed that transfer learning was less effective when the input size of images did
+not match the size used in the pretrained model. Although preliminary tests on the Basic CNN using the
+larger input size, led to worse results compared to smaller sizes, this factor could not be investigated fully
+in all models. It is important to note, that comparing models with different input sizes is not entirely
+“fair”, as larger images inherently contain more information, giving those models a potential advantage.
+Luke et al. [14] explored this issue in further depth. They highlight the importance of adapting the
+network to the input sizes of images while keeping computation time in mind. Their findings could be
+the basis for future work on our problem.
+
+6
+
+Conclusions
+
+In this project, we aimed to optimize the performance of a CNN when working with limited data, by
+applying various well-known techniques on two different datasets. Specifically, we explored the effects
+of data augmentation, dropout, and transfer learning on the performance of our models. Our results
+demonstrate that all techniques significantly improved model accuracy, highlighting their importance
+when only limited data is available. These findings are particularly relevant in fields, where data collection is costly and difficult, such as the medical field, where data preparation can be expensive and
+involves the time of highly educated specialists.
+However, our project has some limitations, which were addressed in the previous section. These
+could be addressed in future research. Furthermore, while accuracy is an important indicator for the
+performance of a model, it doesn’t fully account for class imbalance, which does occur often in realworld datasets. Future work could include additional metrics (e. g., precision, recall and F1-Score).
+Furthermore, while our study focused on yoga posture recognition problem, it is worth mentioning that
+the findings might vary when applied to other fields. For instance, data from the medical field might have
+different characteristics and challenges. As a result, further research needs to be done on the performance
+of deep learning in other domains.
+
+6
+
+References
+[1] Kaggle
+Contributor,
+“Yoga
+Poses
+Dataset,”
+https://www.kaggle.com/datasets/niharika41298/yoga-poses-dataset
+
+Kaggle,
+
+Available:
+
+[2] Kaggle
+Contributor,
+“Yoga
+Posture
+Dataset,”
+https://www.kaggle.com/datasets/tr1gg3rtrash/yoga-posture-dataset
+
+Kaggle,
+
+Available:
+
+[3] G. Litjens, T. Kooi, B. E. Bejnordi, et al.,“A Survey on Deep Learning in Medical Image Analysis,”
+Medical Image Analysis, vol. 42, pp. 60–88, 2017. doi: 10.1016/j.media.2017.07.005.
+[4] L. Alzubaidi, J. Bai, A. Al-Sabaawi, J. Santamarı́a, A. S. Albahri, B. S. N. Al-Dabbagh, M. A.
+Fadhel, M. Manoufali, J. Zhang, A. H. Al-Timemy, Y. Duan, A. Abdullah, L. Farhan, Y. Lu, A.
+Gupta, F. Albu, A. Abbosh, and Y. Gu, “A survey on deep learning tools dealing with data scarcity:
+definitions, challenges, solutions, tips, and applications,” Journal of Big Data, vol. 10, Article 46,
+2023. doi: 10.1186/s40537-023-00727-2.
+[5] T. Ching, D. S. Himmelstein, B. K. Beaulieu-Jones et al., “Opportunities and obstacles for
+deep learning in biology and medicine,” J. R. Soc. Interface, vol. 15, no. 141, April 2018. doi:
+10.1098/rsif.2017.0387.
+[6] C. Shorten and T. M. Khoshgoftaar, “A survey on Image Data Augmentation for Deep Learning,”
+Journal of Big Data 6, 60 (2019). doi: 10.1186/s40537-019-0197-0.
+[7] S. C. Wong, A. Gatt, V. Stamatescu, M. D. McDonnell, “Understanding Data Augmentation for Classification: When to Warp?,” 2016 International Conference on Digital Image Computing: Techniques
+and Applications (DICTA), Sydney, Australia, 2016. doi: 10.1109/DICTA.2016.7797091.
+[8] N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, R. Salakhutdinov, “Dropout: A Simple Way
+to Prevent Neural Networks from Overfitting,” Journal of Machine Learning Research, vol. 15, pp.
+1929-1958, 2014. Available: http://www.jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf.
+[9] H. E. Kim, A. Cosa-Linan, N. Santhanam, M. Jannesari1, M. E. Maros, T. Ganslandt, “Transfer
+learning for medical image classification: a literature review,” BMC Medical Imaging, Article number:
+69 (2022). Available: BMC Medical Imaging
+[10] F. Zhuang , Z. Qi , K. Duan, D. Xi, Y. Zhu, H. Zhu “A Comprehensive Survey on Transfer Learning,”
+Proceedings of the IEEE, vol. 109, no. 1, pp. 43-76, Jan. 2021. doi: 10.1109/JPROC.2020.3004555
+[11] I. Salehin , D. Kang “A Review on Dropout Regularization Approaches for Deep Neural Networks
+within the Scholarly Domain,” electronics, 2023, 12, 3106. doi: 10.3390/electronics12143106
+[12] M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, L. Chen, “MobileNetV2: Inverted Residuals and
+Linear Bottlenecks,” 2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition
+(CVPR), 2018, pp. 4510-4520. doi: 10.1109/CVPR.2018.00474
+[13] D. Berrar, “Cross-validation,” Encyclopedia of Bioinformatics and Computational Biology, Volume
+1, 2019, pp. 542-545. doi: 10.1016/B978-0-12-809633-8.20349-X
+[14] J. J. Luke, R. Joseph, M. Balaji, “Impact of image size on accuracy and generalization of convolutional neural networks,” IJRAR, 2019, Volume 6, issue 1. Available: ResearchGate
+
+7
+
+A
+
+Appendix - Additional Figures on Dataset 2
+
+(a) Basic CNN
+
+(b) Basic CNN with Data Augmentation
+
+(c) Basic CNN with Dropout
+
+(d) Transfer Learning
+
+(e) Transfer Learning with Data Augmentation and
+Dropout
+
+Figure 2: Training and testing accuracy per epoch for each model on Dataset 2
+
+8
+
+

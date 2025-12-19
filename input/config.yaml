@@ -1,0 +1,243 @@
+# ==============================================================================
+# Chord Library Analysis Configuration
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Pipeline Control
+# ------------------------------------------------------------------------------
+pipeline:
+  # Which stages to run
+  stages:
+    determine_max_length: false
+    build_token_sets: false
+    build_libraries: false
+    evaluate_libraries: true
+    generate_report: true
+
+  # Stop on first error or continue
+  continue_on_error: false
+
+  # Logging level: DEBUG, INFO, WARNING, ERROR
+  log_level: "INFO"
+
+# ------------------------------------------------------------------------------
+# Resume from Intermediate Results
+# ------------------------------------------------------------------------------
+# Use these to skip stages by providing pre-computed intermediate files.
+# If a path is specified and the file exists, that stage will be skipped.
+# If null, the stage must run (unless stages[stage_name] is false).
+resume:
+  # Path to max_token_length report (skips determine_max_length stage)
+  max_token_length_report: "interim/max_length/max_token_length_report.json" # e.g., "interim/max_length/max_token_length_report.json"
+
+  # Directory containing token set JSON files (skips build_token_sets stage)
+  token_sets_dir: "interim/token_sets/" # e.g., "interim/token_sets/"
+
+  # Directory containing library JSON files (skips build_libraries stage)
+  libraries_dir: "interim/chord_libraries/" # e.g., "interim/chord_libraries/"
+
+  # Path to evaluation results (skips evaluate_libraries stage)
+  evaluation_results: "output/experiment_results.json" # e.g., "output/experiment_results.json"
+
+# ------------------------------------------------------------------------------
+# Experiment Parameters
+# ------------------------------------------------------------------------------
+experiment:
+  # Target library sizes
+  library_sizes: [300] #  (N from paper)
+
+  # Token sets to build and evaluate (define further below)
+  token_sets: ["SC", "S1", "S2", "S3"]
+  # S1: Complete words without boundaries
+  # S2: Words with boundary characters as prefix/suffix
+  # S3: Arbitrary n-grams
+  # SC: CharaChorder reference library
+
+  # Minimum viable score threshold for token selection
+  # Tokens with max_score_bound < min_viable_score are excluded
+  # This determines the safe_max_length during corpus analysis
+  # (σ_max(t) = f(t) × (|t| - 1) must exceed this threshold)
+  min_viable_score: 407
+
+# ------------------------------------------------------------------------------
+# Input Files
+# ------------------------------------------------------------------------------
+input:
+  # Training corpus
+  training_corpus: "input/brown_corpus.txt"
+
+  # Test corpora
+  test_corpora:
+    - name: "training"
+      path: "input/brown_corpus.txt"
+      description: "The brown training corpus itself, the best possible result"
+    - name: "art_of_war"
+      path: "input/artofwar.txt"
+      description: "Sun Tzu-The Art of War"
+    - name: "scientific"
+      path: "input/combined_sample_papers.txt"
+      description: "All sample papers from this course"
+    - name: "reddit"
+      path: "input/reddit_corpus.txt"
+      description: "Collection of 1M words from 14 top posts and comments on r/AskReddit"
+
+# ------------------------------------------------------------------------------
+# Output Directories
+# ------------------------------------------------------------------------------
+output:
+  # Intermediate computation results
+  interim_dir: "interim"
+
+  # Final results and reports
+  results_dir: "output"
+
+  # Subdirectory structure (created automatically)
+  subdirs:
+    max_length: "interim/max_length"
+    token_sets: "interim/token_sets"
+    libraries: "interim/chord_libraries"
+    segmentations: "output/segmentations"
+    visualizations: "output/visualizations"
+
+# ------------------------------------------------------------------------------
+# Stage 1: Determine Maximum Token Length
+# ------------------------------------------------------------------------------
+# INPUTS REQUIRED:
+#   - input.training_corpus
+# OUTPUTS:
+#   - interim/max_length/max_token_length_report.json
+#     Contains: m_tau, safe_max_length, tau, min_viable_score
+# CAN SKIP IF:
+#   - resume.max_token_length_report is specified
+#
+# This stage determines:
+# 1. m_τ: Largest length where ANY token appears ≥ τ times
+# 2. safe_max_length: Conservative lower bound where all longer tokens
+#    have max_score_bound < min_viable_score (cannot be selected)
+determine_max_length:
+  # Frequency threshold τ for determining m_τ
+  tau: 2
+
+  # Maximum length to search (prevents infinite loops)
+  max_tries: 2000
+
+  # Print detailed progress during search
+  verbose: true
+
+# ------------------------------------------------------------------------------
+# Stage 2: Token Set Construction
+# ------------------------------------------------------------------------------
+# INPUTS REQUIRED:
+#   - input.training_corpus
+#   - safe_max_length (from Stage 1 OR resume.max_token_length_report)
+# OUTPUTS:
+#   - interim/token_sets/{set_name}.json for each set
+# CAN SKIP IF:
+#   - resume.token_sets_dir is specified and contains required files
+extracted_token_sets:
+  # Default TokenType:
+  # [SINGLE_CHARACTER, FULL_WORD, WORD_WITH_BOUNDARIES, OTHER]
+  S1:
+    allowed_types: [false, true, false, false]
+    description: "Complete words without boundary characters"
+  S2:
+    allowed_types: [false, true, true, false]
+    description: "Lexical n-grams with boundaries as prefix or suffix"
+  S3:
+    allowed_types: [false, true, true, true]
+    description: "Arbitrary n-grams without restrictions"
+
+# External reference libraries (preselected, but without corpus analysis)
+external_token_sets:
+  SC:
+    path: "input/CharaChorder_StarterChords.json"
+    description: "CharaChorder starter library (reference baseline)"
+
+# ------------------------------------------------------------------------------
+# Stage 3: Library Construction
+# ------------------------------------------------------------------------------
+# INPUTS REQUIRED:
+#   - input.training_corpus
+#   - Token sets (from Stage 2 OR resume.token_sets_dir)
+#   - experiment.library_sizes
+#   - safe_max_length (from Stage 1 OR resume.max_token_length_report)
+# OUTPUTS:
+#   - interim/chord_libraries/L_{token_set}_N{size}.json for each combination
+# CAN SKIP IF:
+#   - resume.libraries_dir is specified and contains required files
+library_building:
+  incremental_building: false
+
+  # Amount of unselected candidates to save
+  top_excluded_percentage: 20
+
+  # Refinement step
+  refinement:
+    max_swaps: null # null = unlimited swaps until no improvement
+
+    # Number of best/worst tokens to test during refinement
+    # Higher values = more thorough but slower
+    num_tokens_to_test: 5
+
+  # Print progress during construction
+  verbose: true
+
+# ------------------------------------------------------------------------------
+# Stage 4: Evaluation
+# ------------------------------------------------------------------------------
+# INPUTS REQUIRED:
+#   - Chord libraries (from Stage 3 OR resume.libraries_dir)
+#   - input.test_corpora files
+# OUTPUTS:
+#   - output/experiment_results.json
+#   - output/segmentations/*.json (if save_segmentations: true)
+# CAN SKIP IF:
+#   - resume.evaluation_results is specified and file exists
+evaluation:
+  # Chunking configuration for deviation analysis
+  chunking:
+    enabled: true # Set to false to evaluate on full corpora only
+    chunk_size: 2000 # Characters per chunk
+    min_chunk_size: 1000 # Drop incomplete chunks smaller than this threshold
+
+  # Save optimal segmentations to text files for inspection
+  save_segmentations: true
+
+  # Print progress during evaluation
+  verbose: true
+
+# ------------------------------------------------------------------------------
+# Stage 5: Report Generation
+# ------------------------------------------------------------------------------
+# INPUTS REQUIRED:
+#   - Experiment results (from Stage 4 OR resume.evaluation_results)
+# OUTPUTS:
+#   - output/visualizations/*.[png|svg]
+#   - output/experiment_summary.html
+# CAN SKIP IF:
+#   - pipeline.stages.generate_report is false
+reporting:
+  overlap_sizes: [300]
+  target_size: 300
+
+  # Generate all plots
+  plots:
+    # List of file formats to generate (svg, png, pdf)
+    # Multiple formats can be specified, e.g., ["svg", "pdf"]
+    file_types: ["pdf", "svg"]
+    dpi: 300
+
+  # Generate HTML summary report with tables and embedded plots
+  html_report:
+    open_automatically: true
+    title: "Chord Library Efficiency Analysis: Report"
+
+  # Print summary to console
+  verbose: true
+
+# ------------------------------------------------------------------------------
+# Advanced Settings
+# ------------------------------------------------------------------------------
+advanced:
+  # Random seed for reproducibility (used in visualization sampling)
+  random_seed: 42

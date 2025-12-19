@@ -1,0 +1,4311 @@
+{
+  "token_set_name": "S1",
+  "target_size": 300,
+  "tokens": [
+    {
+      "token_info": {
+        "string": "the",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 81850
+      },
+      "subsegment_count": 2,
+      "usage_count": 64905,
+      "reduction_score": 64905,
+      "selection_iteration": 1
+    },
+    {
+      "token_info": {
+        "string": "in",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 86294
+      },
+      "subsegment_count": 2,
+      "usage_count": 52896,
+      "reduction_score": 52896,
+      "selection_iteration": 2
+    },
+    {
+      "token_info": {
+        "string": "of",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 38958
+      },
+      "subsegment_count": 2,
+      "usage_count": 36974,
+      "reduction_score": 36974,
+      "selection_iteration": 9
+    },
+    {
+      "token_info": {
+        "string": "and",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 32905
+      },
+      "subsegment_count": 2,
+      "usage_count": 31939,
+      "reduction_score": 31939,
+      "selection_iteration": 15
+    },
+    {
+      "token_info": {
+        "string": "to",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 39970
+      },
+      "subsegment_count": 2,
+      "usage_count": 29985,
+      "reduction_score": 29985,
+      "selection_iteration": 12
+    },
+    {
+      "token_info": {
+        "string": "or",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 45627
+      },
+      "subsegment_count": 2,
+      "usage_count": 23901,
+      "reduction_score": 23901,
+      "selection_iteration": 7
+    },
+    {
+      "token_info": {
+        "string": "al",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 35957
+      },
+      "subsegment_count": 2,
+      "usage_count": 23786,
+      "reduction_score": 23786,
+      "selection_iteration": 11
+    },
+    {
+      "token_info": {
+        "string": "it",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 38927
+      },
+      "subsegment_count": 2,
+      "usage_count": 23020,
+      "reduction_score": 23020,
+      "selection_iteration": 16
+    },
+    {
+      "token_info": {
+        "string": "is",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 40921
+      },
+      "subsegment_count": 2,
+      "usage_count": 21498,
+      "reduction_score": 21498,
+      "selection_iteration": 8
+    },
+    {
+      "token_info": {
+        "string": "en",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 51433
+      },
+      "subsegment_count": 2,
+      "usage_count": 20222,
+      "reduction_score": 20222,
+      "selection_iteration": 6
+    },
+    {
+      "token_info": {
+        "string": "at",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 52353
+      },
+      "subsegment_count": 2,
+      "usage_count": 19937,
+      "reduction_score": 19937,
+      "selection_iteration": 5
+    },
+    {
+      "token_info": {
+        "string": "on",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 60112
+      },
+      "subsegment_count": 2,
+      "usage_count": 18030,
+      "reduction_score": 18030,
+      "selection_iteration": 4
+    },
+    {
+      "token_info": {
+        "string": "an",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 70860
+      },
+      "subsegment_count": 2,
+      "usage_count": 17615,
+      "reduction_score": 17615,
+      "selection_iteration": 3
+    },
+    {
+      "token_info": {
+        "string": "ion",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 21780
+      },
+      "subsegment_count": 2,
+      "usage_count": 17338,
+      "reduction_score": 17338,
+      "selection_iteration": 20
+    },
+    {
+      "token_info": {
+        "string": "with",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 7936
+      },
+      "subsegment_count": 3,
+      "usage_count": 7934,
+      "reduction_score": 15868,
+      "selection_iteration": 24
+    },
+    {
+      "token_info": {
+        "string": "se",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 30812
+      },
+      "subsegment_count": 2,
+      "usage_count": 15001,
+      "reduction_score": 15001,
+      "selection_iteration": 18
+    },
+    {
+      "token_info": {
+        "string": "as",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 33975
+      },
+      "subsegment_count": 2,
+      "usage_count": 14854,
+      "reduction_score": 14854,
+      "selection_iteration": 13
+    },
+    {
+      "token_info": {
+        "string": "de",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 26291
+      },
+      "subsegment_count": 2,
+      "usage_count": 14192,
+      "reduction_score": 14192,
+      "selection_iteration": 19
+    },
+    {
+      "token_info": {
+        "string": "which",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3546
+      },
+      "subsegment_count": 5,
+      "usage_count": 3546,
+      "reduction_score": 14184,
+      "selection_iteration": 28
+    },
+    {
+      "token_info": {
+        "string": "he",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 118521
+      },
+      "subsegment_count": 2,
+      "usage_count": 13364,
+      "reduction_score": 13364,
+      "selection_iteration": 14
+    },
+    {
+      "token_info": {
+        "string": "le",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 31044
+      },
+      "subsegment_count": 2,
+      "usage_count": 13312,
+      "reduction_score": 13312,
+      "selection_iteration": 17
+    },
+    {
+      "token_info": {
+        "string": "are",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 7653
+      },
+      "subsegment_count": 3,
+      "usage_count": 6572,
+      "reduction_score": 13144,
+      "selection_iteration": 29
+    },
+    {
+      "token_info": {
+        "string": "be",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 21307
+      },
+      "subsegment_count": 2,
+      "usage_count": 13038,
+      "reduction_score": 13038,
+      "selection_iteration": 21
+    },
+    {
+      "token_info": {
+        "string": "est",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6548
+      },
+      "subsegment_count": 3,
+      "usage_count": 6363,
+      "reduction_score": 12726,
+      "selection_iteration": 46
+    },
+    {
+      "token_info": {
+        "string": "from",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4195
+      },
+      "subsegment_count": 4,
+      "usage_count": 4195,
+      "reduction_score": 12585,
+      "selection_iteration": 32
+    },
+    {
+      "token_info": {
+        "string": "for",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 14439
+      },
+      "subsegment_count": 2,
+      "usage_count": 12017,
+      "reduction_score": 12017,
+      "selection_iteration": 27
+    },
+    {
+      "token_info": {
+        "string": "et",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 15959
+      },
+      "subsegment_count": 2,
+      "usage_count": 11848,
+      "reduction_score": 11848,
+      "selection_iteration": 58
+    },
+    {
+      "token_info": {
+        "string": "pro",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6980
+      },
+      "subsegment_count": 3,
+      "usage_count": 5871,
+      "reduction_score": 11742,
+      "selection_iteration": 30
+    },
+    {
+      "token_info": {
+        "string": "th",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 121832
+      },
+      "subsegment_count": 2,
+      "usage_count": 11602,
+      "reduction_score": 11602,
+      "selection_iteration": 10
+    },
+    {
+      "token_info": {
+        "string": "ne",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 26306
+      },
+      "subsegment_count": 2,
+      "usage_count": 11602,
+      "reduction_score": 11602,
+      "selection_iteration": 40
+    },
+    {
+      "token_info": {
+        "string": "per",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6134
+      },
+      "subsegment_count": 3,
+      "usage_count": 5681,
+      "reduction_score": 11362,
+      "selection_iteration": 33
+    },
+    {
+      "token_info": {
+        "string": "would",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2802
+      },
+      "subsegment_count": 5,
+      "usage_count": 2802,
+      "reduction_score": 11208,
+      "selection_iteration": 151
+    },
+    {
+      "token_info": {
+        "string": "that",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 10332
+      },
+      "subsegment_count": 2,
+      "usage_count": 10331,
+      "reduction_score": 10331,
+      "selection_iteration": 41
+    },
+    {
+      "token_info": {
+        "string": "was",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 10130
+      },
+      "subsegment_count": 2,
+      "usage_count": 10130,
+      "reduction_score": 10130,
+      "selection_iteration": 42
+    },
+    {
+      "token_info": {
+        "string": "us",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 16626
+      },
+      "subsegment_count": 2,
+      "usage_count": 10010,
+      "reduction_score": 10010,
+      "selection_iteration": 31
+    },
+    {
+      "token_info": {
+        "string": "red",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5180
+      },
+      "subsegment_count": 3,
+      "usage_count": 4919,
+      "reduction_score": 9838,
+      "selection_iteration": 62
+    },
+    {
+      "token_info": {
+        "string": "our",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5087
+      },
+      "subsegment_count": 3,
+      "usage_count": 4896,
+      "reduction_score": 9792,
+      "selection_iteration": 44
+    },
+    {
+      "token_info": {
+        "string": "over",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3317
+      },
+      "subsegment_count": 4,
+      "usage_count": 3239,
+      "reduction_score": 9717,
+      "selection_iteration": 45
+    },
+    {
+      "token_info": {
+        "string": "un",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 14546
+      },
+      "subsegment_count": 2,
+      "usage_count": 9690,
+      "reduction_score": 9690,
+      "selection_iteration": 26
+    },
+    {
+      "token_info": {
+        "string": "ear",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6598
+      },
+      "subsegment_count": 3,
+      "usage_count": 4803,
+      "reduction_score": 9606,
+      "selection_iteration": 65
+    },
+    {
+      "token_info": {
+        "string": "me",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 28900
+      },
+      "subsegment_count": 2,
+      "usage_count": 9190,
+      "reduction_score": 9190,
+      "selection_iteration": 22
+    },
+    {
+      "token_info": {
+        "string": "out",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6456
+      },
+      "subsegment_count": 3,
+      "usage_count": 4447,
+      "reduction_score": 8894,
+      "selection_iteration": 36
+    },
+    {
+      "token_info": {
+        "string": "The",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 9684
+      },
+      "subsegment_count": 2,
+      "usage_count": 8699,
+      "reduction_score": 8699,
+      "selection_iteration": 48
+    },
+    {
+      "token_info": {
+        "string": "com",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6174
+      },
+      "subsegment_count": 3,
+      "usage_count": 4292,
+      "reduction_score": 8584,
+      "selection_iteration": 47
+    },
+    {
+      "token_info": {
+        "string": "act",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4271
+      },
+      "subsegment_count": 3,
+      "usage_count": 4271,
+      "reduction_score": 8542,
+      "selection_iteration": 52
+    },
+    {
+      "token_info": {
+        "string": "ate",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 10781
+      },
+      "subsegment_count": 2,
+      "usage_count": 8289,
+      "reduction_score": 8289,
+      "selection_iteration": 39
+    },
+    {
+      "token_info": {
+        "string": "con",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 8256
+      },
+      "subsegment_count": 2,
+      "usage_count": 8230,
+      "reduction_score": 8230,
+      "selection_iteration": 60
+    },
+    {
+      "token_info": {
+        "string": "men",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 8037
+      },
+      "subsegment_count": 2,
+      "usage_count": 7975,
+      "reduction_score": 7975,
+      "selection_iteration": 56
+    },
+    {
+      "token_info": {
+        "string": "have",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3981
+      },
+      "subsegment_count": 3,
+      "usage_count": 3981,
+      "reduction_score": 7962,
+      "selection_iteration": 59
+    },
+    {
+      "token_info": {
+        "string": "his",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 12268
+      },
+      "subsegment_count": 2,
+      "usage_count": 7791,
+      "reduction_score": 7791,
+      "selection_iteration": 54
+    },
+    {
+      "token_info": {
+        "string": "ol",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 13063
+      },
+      "subsegment_count": 2,
+      "usage_count": 7728,
+      "reduction_score": 7728,
+      "selection_iteration": 38
+    },
+    {
+      "token_info": {
+        "string": "but",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3550
+      },
+      "subsegment_count": 3,
+      "usage_count": 3550,
+      "reduction_score": 7100,
+      "selection_iteration": 63
+    },
+    {
+      "token_info": {
+        "string": "you",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4493
+      },
+      "subsegment_count": 3,
+      "usage_count": 3519,
+      "reduction_score": 7038,
+      "selection_iteration": 72
+    },
+    {
+      "token_info": {
+        "string": "age",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3526
+      },
+      "subsegment_count": 3,
+      "usage_count": 3506,
+      "reduction_score": 7012,
+      "selection_iteration": 71
+    },
+    {
+      "token_info": {
+        "string": "could",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1750
+      },
+      "subsegment_count": 5,
+      "usage_count": 1750,
+      "reduction_score": 7000,
+      "selection_iteration": 244
+    },
+    {
+      "token_info": {
+        "string": "lo",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 13813
+      },
+      "subsegment_count": 2,
+      "usage_count": 6668,
+      "reduction_score": 6668,
+      "selection_iteration": 43
+    },
+    {
+      "token_info": {
+        "string": "were",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3412
+      },
+      "subsegment_count": 3,
+      "usage_count": 3300,
+      "reduction_score": 6600,
+      "selection_iteration": 66
+    },
+    {
+      "token_info": {
+        "string": "him",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3231
+      },
+      "subsegment_count": 3,
+      "usage_count": 3231,
+      "reduction_score": 6462,
+      "selection_iteration": 67
+    },
+    {
+      "token_info": {
+        "string": "rough",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1553
+      },
+      "subsegment_count": 5,
+      "usage_count": 1553,
+      "reduction_score": 6212,
+      "selection_iteration": 74
+    },
+    {
+      "token_info": {
+        "string": "one",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6376
+      },
+      "subsegment_count": 2,
+      "usage_count": 6091,
+      "reduction_score": 6091,
+      "selection_iteration": 95
+    },
+    {
+      "token_info": {
+        "string": "ell",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3489
+      },
+      "subsegment_count": 3,
+      "usage_count": 3032,
+      "reduction_score": 6064,
+      "selection_iteration": 181
+    },
+    {
+      "token_info": {
+        "string": "own",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3379
+      },
+      "subsegment_count": 3,
+      "usage_count": 3019,
+      "reduction_score": 6038,
+      "selection_iteration": 257
+    },
+    {
+      "token_info": {
+        "string": "ice",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3053
+      },
+      "subsegment_count": 3,
+      "usage_count": 3013,
+      "reduction_score": 6026,
+      "selection_iteration": 75
+    },
+    {
+      "token_info": {
+        "string": "la",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 17543
+      },
+      "subsegment_count": 2,
+      "usage_count": 5988,
+      "reduction_score": 5988,
+      "selection_iteration": 49
+    },
+    {
+      "token_info": {
+        "string": "ex",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6762
+      },
+      "subsegment_count": 2,
+      "usage_count": 5973,
+      "reduction_score": 5973,
+      "selection_iteration": 77
+    },
+    {
+      "token_info": {
+        "string": "who",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2986
+      },
+      "subsegment_count": 3,
+      "usage_count": 2986,
+      "reduction_score": 5972,
+      "selection_iteration": 73
+    },
+    {
+      "token_info": {
+        "string": "all",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 9987
+      },
+      "subsegment_count": 2,
+      "usage_count": 5723,
+      "reduction_score": 5723,
+      "selection_iteration": 51
+    },
+    {
+      "token_info": {
+        "string": "ai",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 13053
+      },
+      "subsegment_count": 2,
+      "usage_count": 5704,
+      "reduction_score": 5704,
+      "selection_iteration": 69
+    },
+    {
+      "token_info": {
+        "string": "we",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 12640
+      },
+      "subsegment_count": 2,
+      "usage_count": 5644,
+      "reduction_score": 5644,
+      "selection_iteration": 34
+    },
+    {
+      "token_info": {
+        "string": "so",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 12875
+      },
+      "subsegment_count": 2,
+      "usage_count": 5537,
+      "reduction_score": 5537,
+      "selection_iteration": 61
+    },
+    {
+      "token_info": {
+        "string": "ad",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 15886
+      },
+      "subsegment_count": 2,
+      "usage_count": 5529,
+      "reduction_score": 5529,
+      "selection_iteration": 64
+    },
+    {
+      "token_info": {
+        "string": "very",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1836
+      },
+      "subsegment_count": 4,
+      "usage_count": 1836,
+      "reduction_score": 5508,
+      "selection_iteration": 82
+    },
+    {
+      "token_info": {
+        "string": "by",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5510
+      },
+      "subsegment_count": 2,
+      "usage_count": 5496,
+      "reduction_score": 5496,
+      "selection_iteration": 78
+    },
+    {
+      "token_info": {
+        "string": "ring",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2794
+      },
+      "subsegment_count": 3,
+      "usage_count": 2737,
+      "reduction_score": 5474,
+      "selection_iteration": 101
+    },
+    {
+      "token_info": {
+        "string": "am",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 9450
+      },
+      "subsegment_count": 2,
+      "usage_count": 5467,
+      "reduction_score": 5467,
+      "selection_iteration": 79
+    },
+    {
+      "token_info": {
+        "string": "ill",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6157
+      },
+      "subsegment_count": 3,
+      "usage_count": 2733,
+      "reduction_score": 5466,
+      "selection_iteration": 37
+    },
+    {
+      "token_info": {
+        "string": "no",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 15369
+      },
+      "subsegment_count": 2,
+      "usage_count": 5417,
+      "reduction_score": 5417,
+      "selection_iteration": 35
+    },
+    {
+      "token_info": {
+        "string": "em",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 13085
+      },
+      "subsegment_count": 2,
+      "usage_count": 5417,
+      "reduction_score": 5417,
+      "selection_iteration": 100
+    },
+    {
+      "token_info": {
+        "string": "not",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6384
+      },
+      "subsegment_count": 2,
+      "usage_count": 5298,
+      "reduction_score": 5298,
+      "selection_iteration": 80
+    },
+    {
+      "token_info": {
+        "string": "had",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5330
+      },
+      "subsegment_count": 2,
+      "usage_count": 5205,
+      "reduction_score": 5205,
+      "selection_iteration": 85
+    },
+    {
+      "token_info": {
+        "string": "though",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1293
+      },
+      "subsegment_count": 5,
+      "usage_count": 1293,
+      "reduction_score": 5172,
+      "selection_iteration": 86
+    },
+    {
+      "token_info": {
+        "string": "their",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2584
+      },
+      "subsegment_count": 3,
+      "usage_count": 2584,
+      "reduction_score": 5168,
+      "selection_iteration": 87
+    },
+    {
+      "token_info": {
+        "string": "able",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2588
+      },
+      "subsegment_count": 3,
+      "usage_count": 2576,
+      "reduction_score": 5152,
+      "selection_iteration": 96
+    },
+    {
+      "token_info": {
+        "string": "like",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1705
+      },
+      "subsegment_count": 4,
+      "usage_count": 1701,
+      "reduction_score": 5103,
+      "selection_iteration": 89
+    },
+    {
+      "token_info": {
+        "string": "first",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1264
+      },
+      "subsegment_count": 5,
+      "usage_count": 1264,
+      "reduction_score": 5056,
+      "selection_iteration": 88
+    },
+    {
+      "token_info": {
+        "string": "should",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1006
+      },
+      "subsegment_count": 6,
+      "usage_count": 1006,
+      "reduction_score": 5030,
+      "selection_iteration": 216
+    },
+    {
+      "token_info": {
+        "string": "ist",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5876
+      },
+      "subsegment_count": 2,
+      "usage_count": 5029,
+      "reduction_score": 5029,
+      "selection_iteration": 81
+    },
+    {
+      "token_info": {
+        "string": "inter",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1667
+      },
+      "subsegment_count": 4,
+      "usage_count": 1667,
+      "reduction_score": 5001,
+      "selection_iteration": 91
+    },
+    {
+      "token_info": {
+        "string": "ma",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 18455
+      },
+      "subsegment_count": 2,
+      "usage_count": 4966,
+      "reduction_score": 4966,
+      "selection_iteration": 50
+    },
+    {
+      "token_info": {
+        "string": "os",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 10490
+      },
+      "subsegment_count": 2,
+      "usage_count": 4938,
+      "reduction_score": 4938,
+      "selection_iteration": 154
+    },
+    {
+      "token_info": {
+        "string": "ot",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 15739
+      },
+      "subsegment_count": 2,
+      "usage_count": 4886,
+      "reduction_score": 4886,
+      "selection_iteration": 117
+    },
+    {
+      "token_info": {
+        "string": "if",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 6461
+      },
+      "subsegment_count": 2,
+      "usage_count": 4872,
+      "reduction_score": 4872,
+      "selection_iteration": 84
+    },
+    {
+      "token_info": {
+        "string": "di",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 16039
+      },
+      "subsegment_count": 2,
+      "usage_count": 4839,
+      "reduction_score": 4839,
+      "selection_iteration": 53
+    },
+    {
+      "token_info": {
+        "string": "way",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2347
+      },
+      "subsegment_count": 3,
+      "usage_count": 2347,
+      "reduction_score": 4694,
+      "selection_iteration": 93
+    },
+    {
+      "token_info": {
+        "string": "time",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2343
+      },
+      "subsegment_count": 3,
+      "usage_count": 2332,
+      "reduction_score": 4664,
+      "selection_iteration": 110
+    },
+    {
+      "token_info": {
+        "string": "each",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1560
+      },
+      "subsegment_count": 4,
+      "usage_count": 1554,
+      "reduction_score": 4662,
+      "selection_iteration": 131
+    },
+    {
+      "token_info": {
+        "string": "do",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 7259
+      },
+      "subsegment_count": 2,
+      "usage_count": 4614,
+      "reduction_score": 4614,
+      "selection_iteration": 76
+    },
+    {
+      "token_info": {
+        "string": "tin",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5656
+      },
+      "subsegment_count": 2,
+      "usage_count": 4568,
+      "reduction_score": 4568,
+      "selection_iteration": 168
+    },
+    {
+      "token_info": {
+        "string": "more",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2253
+      },
+      "subsegment_count": 3,
+      "usage_count": 2249,
+      "reduction_score": 4498,
+      "selection_iteration": 98
+    },
+    {
+      "token_info": {
+        "string": "ant",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4647
+      },
+      "subsegment_count": 2,
+      "usage_count": 4494,
+      "reduction_score": 4494,
+      "selection_iteration": 97
+    },
+    {
+      "token_info": {
+        "string": "up",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5331
+      },
+      "subsegment_count": 2,
+      "usage_count": 4484,
+      "reduction_score": 4484,
+      "selection_iteration": 90
+    },
+    {
+      "token_info": {
+        "string": "art",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4597
+      },
+      "subsegment_count": 3,
+      "usage_count": 2208,
+      "reduction_score": 4416,
+      "selection_iteration": 55
+    },
+    {
+      "token_info": {
+        "string": "present",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 880
+      },
+      "subsegment_count": 6,
+      "usage_count": 880,
+      "reduction_score": 4400,
+      "selection_iteration": 99
+    },
+    {
+      "token_info": {
+        "string": "her",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 15341
+      },
+      "subsegment_count": 2,
+      "usage_count": 4345,
+      "reduction_score": 4345,
+      "selection_iteration": 70
+    },
+    {
+      "token_info": {
+        "string": "thing",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2112
+      },
+      "subsegment_count": 3,
+      "usage_count": 2112,
+      "reduction_score": 4224,
+      "selection_iteration": 103
+    },
+    {
+      "token_info": {
+        "string": "der",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5403
+      },
+      "subsegment_count": 2,
+      "usage_count": 4224,
+      "reduction_score": 4224,
+      "selection_iteration": 92
+    },
+    {
+      "token_info": {
+        "string": "man",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5629
+      },
+      "subsegment_count": 2,
+      "usage_count": 4208,
+      "reduction_score": 4208,
+      "selection_iteration": 83
+    },
+    {
+      "token_info": {
+        "string": "day",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2087
+      },
+      "subsegment_count": 3,
+      "usage_count": 2087,
+      "reduction_score": 4174,
+      "selection_iteration": 106
+    },
+    {
+      "token_info": {
+        "string": "port",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2072
+      },
+      "subsegment_count": 3,
+      "usage_count": 2072,
+      "reduction_score": 4144,
+      "selection_iteration": 107
+    },
+    {
+      "token_info": {
+        "string": "king",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2078
+      },
+      "subsegment_count": 3,
+      "usage_count": 2069,
+      "reduction_score": 4138,
+      "selection_iteration": 105
+    },
+    {
+      "token_info": {
+        "string": "ions",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4223
+      },
+      "subsegment_count": 2,
+      "usage_count": 4080,
+      "reduction_score": 4080,
+      "selection_iteration": 102
+    },
+    {
+      "token_info": {
+        "string": "right",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1016
+      },
+      "subsegment_count": 5,
+      "usage_count": 1016,
+      "reduction_score": 4064,
+      "selection_iteration": 109
+    },
+    {
+      "token_info": {
+        "string": "after",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1015
+      },
+      "subsegment_count": 5,
+      "usage_count": 1015,
+      "reduction_score": 4060,
+      "selection_iteration": 108
+    },
+    {
+      "token_info": {
+        "string": "bo",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 7454
+      },
+      "subsegment_count": 2,
+      "usage_count": 3996,
+      "reduction_score": 3996,
+      "selection_iteration": 104
+    },
+    {
+      "token_info": {
+        "string": "po",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 11576
+      },
+      "subsegment_count": 2,
+      "usage_count": 3986,
+      "reduction_score": 3986,
+      "selection_iteration": 68
+    },
+    {
+      "token_info": {
+        "string": "this",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3968
+      },
+      "subsegment_count": 2,
+      "usage_count": 3968,
+      "reduction_score": 3968,
+      "selection_iteration": 111
+    },
+    {
+      "token_info": {
+        "string": "said",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1953
+      },
+      "subsegment_count": 3,
+      "usage_count": 1953,
+      "reduction_score": 3906,
+      "selection_iteration": 112
+    },
+    {
+      "token_info": {
+        "string": "press",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 968
+      },
+      "subsegment_count": 5,
+      "usage_count": 968,
+      "reduction_score": 3872,
+      "selection_iteration": 141
+    },
+    {
+      "token_info": {
+        "string": "ace",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2913
+      },
+      "subsegment_count": 3,
+      "usage_count": 1926,
+      "reduction_score": 3852,
+      "selection_iteration": 123
+    },
+    {
+      "token_info": {
+        "string": "ha",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 36271
+      },
+      "subsegment_count": 2,
+      "usage_count": 3797,
+      "reduction_score": 3797,
+      "selection_iteration": 25
+    },
+    {
+      "token_info": {
+        "string": "side",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2458
+      },
+      "subsegment_count": 3,
+      "usage_count": 1890,
+      "reduction_score": 3780,
+      "selection_iteration": 152
+    },
+    {
+      "token_info": {
+        "string": "He",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4072
+      },
+      "subsegment_count": 2,
+      "usage_count": 3721,
+      "reduction_score": 3721,
+      "selection_iteration": 115
+    },
+    {
+      "token_info": {
+        "string": "light",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 930
+      },
+      "subsegment_count": 5,
+      "usage_count": 930,
+      "reduction_score": 3720,
+      "selection_iteration": 116
+    },
+    {
+      "token_info": {
+        "string": "ain",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5645
+      },
+      "subsegment_count": 2,
+      "usage_count": 3703,
+      "reduction_score": 3703,
+      "selection_iteration": 113
+    },
+    {
+      "token_info": {
+        "string": "how",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1987
+      },
+      "subsegment_count": 3,
+      "usage_count": 1821,
+      "reduction_score": 3642,
+      "selection_iteration": 137
+    },
+    {
+      "token_info": {
+        "string": "war",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2052
+      },
+      "subsegment_count": 3,
+      "usage_count": 1813,
+      "reduction_score": 3626,
+      "selection_iteration": 118
+    },
+    {
+      "token_info": {
+        "string": "back",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1199
+      },
+      "subsegment_count": 4,
+      "usage_count": 1199,
+      "reduction_score": 3597,
+      "selection_iteration": 120
+    },
+    {
+      "token_info": {
+        "string": "such",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1192
+      },
+      "subsegment_count": 4,
+      "usage_count": 1192,
+      "reduction_score": 3576,
+      "selection_iteration": 119
+    },
+    {
+      "token_info": {
+        "string": "ten",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3797
+      },
+      "subsegment_count": 2,
+      "usage_count": 3561,
+      "reduction_score": 3561,
+      "selection_iteration": 160
+    },
+    {
+      "token_info": {
+        "string": "about",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1779
+      },
+      "subsegment_count": 3,
+      "usage_count": 1779,
+      "reduction_score": 3558,
+      "selection_iteration": 121
+    },
+    {
+      "token_info": {
+        "string": "when",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1772
+      },
+      "subsegment_count": 3,
+      "usage_count": 1772,
+      "reduction_score": 3544,
+      "selection_iteration": 122
+    },
+    {
+      "token_info": {
+        "string": "pa",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 10121
+      },
+      "subsegment_count": 2,
+      "usage_count": 3498,
+      "reduction_score": 3498,
+      "selection_iteration": 142
+    },
+    {
+      "token_info": {
+        "string": "people",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 864
+      },
+      "subsegment_count": 5,
+      "usage_count": 864,
+      "reduction_score": 3456,
+      "selection_iteration": 124
+    },
+    {
+      "token_info": {
+        "string": "public",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 684
+      },
+      "subsegment_count": 6,
+      "usage_count": 684,
+      "reduction_score": 3420,
+      "selection_iteration": 127
+    },
+    {
+      "token_info": {
+        "string": "cent",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1710
+      },
+      "subsegment_count": 3,
+      "usage_count": 1710,
+      "reduction_score": 3420,
+      "selection_iteration": 133
+    },
+    {
+      "token_info": {
+        "string": "she",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3612
+      },
+      "subsegment_count": 2,
+      "usage_count": 3387,
+      "reduction_score": 3387,
+      "selection_iteration": 176
+    },
+    {
+      "token_info": {
+        "string": "any",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3357
+      },
+      "subsegment_count": 2,
+      "usage_count": 3355,
+      "reduction_score": 3355,
+      "selection_iteration": 185
+    },
+    {
+      "token_info": {
+        "string": "only",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1672
+      },
+      "subsegment_count": 3,
+      "usage_count": 1672,
+      "reduction_score": 3344,
+      "selection_iteration": 129
+    },
+    {
+      "token_info": {
+        "string": "take",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1114
+      },
+      "subsegment_count": 4,
+      "usage_count": 1114,
+      "reduction_score": 3342,
+      "selection_iteration": 198
+    },
+    {
+      "token_info": {
+        "string": "sur",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2110
+      },
+      "subsegment_count": 3,
+      "usage_count": 1668,
+      "reduction_score": 3336,
+      "selection_iteration": 169
+    },
+    {
+      "token_info": {
+        "string": "what",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1667
+      },
+      "subsegment_count": 3,
+      "usage_count": 1667,
+      "reduction_score": 3334,
+      "selection_iteration": 138
+    },
+    {
+      "token_info": {
+        "string": "count",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1089
+      },
+      "subsegment_count": 4,
+      "usage_count": 1089,
+      "reduction_score": 3267,
+      "selection_iteration": 135
+    },
+    {
+      "token_info": {
+        "string": "les",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3532
+      },
+      "subsegment_count": 2,
+      "usage_count": 3206,
+      "reduction_score": 3206,
+      "selection_iteration": 139
+    },
+    {
+      "token_info": {
+        "string": "other",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3206
+      },
+      "subsegment_count": 2,
+      "usage_count": 3178,
+      "reduction_score": 3178,
+      "selection_iteration": 175
+    },
+    {
+      "token_info": {
+        "string": "urn",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1617
+      },
+      "subsegment_count": 3,
+      "usage_count": 1573,
+      "reduction_score": 3146,
+      "selection_iteration": 230
+    },
+    {
+      "token_info": {
+        "string": "long",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1572
+      },
+      "subsegment_count": 3,
+      "usage_count": 1572,
+      "reduction_score": 3144,
+      "selection_iteration": 178
+    },
+    {
+      "token_info": {
+        "string": "most",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1559
+      },
+      "subsegment_count": 3,
+      "usage_count": 1559,
+      "reduction_score": 3118,
+      "selection_iteration": 94
+    },
+    {
+      "token_info": {
+        "string": "sign",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1015
+      },
+      "subsegment_count": 4,
+      "usage_count": 1015,
+      "reduction_score": 3045,
+      "selection_iteration": 191
+    },
+    {
+      "token_info": {
+        "string": "sed",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3241
+      },
+      "subsegment_count": 2,
+      "usage_count": 3045,
+      "reduction_score": 3045,
+      "selection_iteration": 210
+    },
+    {
+      "token_info": {
+        "string": "du",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4217
+      },
+      "subsegment_count": 2,
+      "usage_count": 3031,
+      "reduction_score": 3031,
+      "selection_iteration": 140
+    },
+    {
+      "token_info": {
+        "string": "din",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3323
+      },
+      "subsegment_count": 2,
+      "usage_count": 3022,
+      "reduction_score": 3022,
+      "selection_iteration": 180
+    },
+    {
+      "token_info": {
+        "string": "led",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3057
+      },
+      "subsegment_count": 2,
+      "usage_count": 3006,
+      "reduction_score": 3006,
+      "selection_iteration": 156
+    },
+    {
+      "token_info": {
+        "string": "here",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5366
+      },
+      "subsegment_count": 2,
+      "usage_count": 3006,
+      "reduction_score": 3006,
+      "selection_iteration": 143
+    },
+    {
+      "token_info": {
+        "string": "self",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1496
+      },
+      "subsegment_count": 3,
+      "usage_count": 1496,
+      "reduction_score": 2992,
+      "selection_iteration": 144
+    },
+    {
+      "token_info": {
+        "string": "ame",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3276
+      },
+      "subsegment_count": 2,
+      "usage_count": 2934,
+      "reduction_score": 2934,
+      "selection_iteration": 150
+    },
+    {
+      "token_info": {
+        "string": "great",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 958
+      },
+      "subsegment_count": 4,
+      "usage_count": 958,
+      "reduction_score": 2874,
+      "selection_iteration": 184
+    },
+    {
+      "token_info": {
+        "string": "two",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1481
+      },
+      "subsegment_count": 3,
+      "usage_count": 1431,
+      "reduction_score": 2862,
+      "selection_iteration": 148
+    },
+    {
+      "token_info": {
+        "string": "they",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2860
+      },
+      "subsegment_count": 2,
+      "usage_count": 2860,
+      "reduction_score": 2860,
+      "selection_iteration": 147
+    },
+    {
+      "token_info": {
+        "string": "high",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 939
+      },
+      "subsegment_count": 4,
+      "usage_count": 939,
+      "reduction_score": 2817,
+      "selection_iteration": 189
+    },
+    {
+      "token_info": {
+        "string": "might",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 704
+      },
+      "subsegment_count": 5,
+      "usage_count": 704,
+      "reduction_score": 2816,
+      "selection_iteration": 149
+    },
+    {
+      "token_info": {
+        "string": "lit",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3605
+      },
+      "subsegment_count": 2,
+      "usage_count": 2787,
+      "reduction_score": 2787,
+      "selection_iteration": 177
+    },
+    {
+      "token_info": {
+        "string": "give",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 927
+      },
+      "subsegment_count": 4,
+      "usage_count": 927,
+      "reduction_score": 2781,
+      "selection_iteration": 261
+    },
+    {
+      "token_info": {
+        "string": "But",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1387
+      },
+      "subsegment_count": 3,
+      "usage_count": 1387,
+      "reduction_score": 2774,
+      "selection_iteration": 153
+    },
+    {
+      "token_info": {
+        "string": "American",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 692
+      },
+      "subsegment_count": 5,
+      "usage_count": 692,
+      "reduction_score": 2768,
+      "selection_iteration": 125
+    },
+    {
+      "token_info": {
+        "string": "child",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 688
+      },
+      "subsegment_count": 5,
+      "usage_count": 688,
+      "reduction_score": 2752,
+      "selection_iteration": 155
+    },
+    {
+      "token_info": {
+        "string": "ire",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2604
+      },
+      "subsegment_count": 3,
+      "usage_count": 1369,
+      "reduction_score": 2738,
+      "selection_iteration": 170
+    },
+    {
+      "token_info": {
+        "string": "son",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2783
+      },
+      "subsegment_count": 2,
+      "usage_count": 2720,
+      "reduction_score": 2720,
+      "selection_iteration": 231
+    },
+    {
+      "token_info": {
+        "string": "effect",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 543
+      },
+      "subsegment_count": 6,
+      "usage_count": 543,
+      "reduction_score": 2715,
+      "selection_iteration": 158
+    },
+    {
+      "token_info": {
+        "string": "um",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4635
+      },
+      "subsegment_count": 2,
+      "usage_count": 2713,
+      "reduction_score": 2713,
+      "selection_iteration": 134
+    },
+    {
+      "token_info": {
+        "string": "much",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 903
+      },
+      "subsegment_count": 4,
+      "usage_count": 903,
+      "reduction_score": 2709,
+      "selection_iteration": 157
+    },
+    {
+      "token_info": {
+        "string": "school",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 670
+      },
+      "subsegment_count": 5,
+      "usage_count": 670,
+      "reduction_score": 2680,
+      "selection_iteration": 159
+    },
+    {
+      "token_info": {
+        "string": "can",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3716
+      },
+      "subsegment_count": 2,
+      "usage_count": 2675,
+      "reduction_score": 2675,
+      "selection_iteration": 164
+    },
+    {
+      "token_info": {
+        "string": "know",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1334
+      },
+      "subsegment_count": 3,
+      "usage_count": 1334,
+      "reduction_score": 2668,
+      "selection_iteration": 161
+    },
+    {
+      "token_info": {
+        "string": "rat",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4979
+      },
+      "subsegment_count": 2,
+      "usage_count": 2668,
+      "reduction_score": 2668,
+      "selection_iteration": 232
+    },
+    {
+      "token_info": {
+        "string": "has",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2844
+      },
+      "subsegment_count": 2,
+      "usage_count": 2641,
+      "reduction_score": 2641,
+      "selection_iteration": 163
+    },
+    {
+      "token_info": {
+        "string": "ally",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2940
+      },
+      "subsegment_count": 2,
+      "usage_count": 2632,
+      "reduction_score": 2632,
+      "selection_iteration": 145
+    },
+    {
+      "token_info": {
+        "string": "work",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1470
+      },
+      "subsegment_count": 3,
+      "usage_count": 1305,
+      "reduction_score": 2610,
+      "selection_iteration": 171
+    },
+    {
+      "token_info": {
+        "string": "ever",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3414
+      },
+      "subsegment_count": 2,
+      "usage_count": 2607,
+      "reduction_score": 2607,
+      "selection_iteration": 165
+    },
+    {
+      "token_info": {
+        "string": "fer",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1906
+      },
+      "subsegment_count": 3,
+      "usage_count": 1286,
+      "reduction_score": 2572,
+      "selection_iteration": 132
+    },
+    {
+      "token_info": {
+        "string": "In",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2565
+      },
+      "subsegment_count": 2,
+      "usage_count": 2562,
+      "reduction_score": 2562,
+      "selection_iteration": 167
+    },
+    {
+      "token_info": {
+        "string": "ship",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 848
+      },
+      "subsegment_count": 4,
+      "usage_count": 848,
+      "reduction_score": 2544,
+      "selection_iteration": 207
+    },
+    {
+      "token_info": {
+        "string": "eve",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 7287
+      },
+      "subsegment_count": 3,
+      "usage_count": 1251,
+      "reduction_score": 2502,
+      "selection_iteration": 136
+    },
+    {
+      "token_info": {
+        "string": "night",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 621
+      },
+      "subsegment_count": 5,
+      "usage_count": 621,
+      "reduction_score": 2484,
+      "selection_iteration": 188
+    },
+    {
+      "token_info": {
+        "string": "some",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2484
+      },
+      "subsegment_count": 2,
+      "usage_count": 2482,
+      "reduction_score": 2482,
+      "selection_iteration": 172
+    },
+    {
+      "token_info": {
+        "string": "against",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 618
+      },
+      "subsegment_count": 5,
+      "usage_count": 618,
+      "reduction_score": 2472,
+      "selection_iteration": 173
+    },
+    {
+      "token_info": {
+        "string": "been",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2470
+      },
+      "subsegment_count": 2,
+      "usage_count": 2470,
+      "reduction_score": 2470,
+      "selection_iteration": 174
+    },
+    {
+      "token_info": {
+        "string": "lie",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1698
+      },
+      "subsegment_count": 3,
+      "usage_count": 1234,
+      "reduction_score": 2468,
+      "selection_iteration": 204
+    },
+    {
+      "token_info": {
+        "string": "ran",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3183
+      },
+      "subsegment_count": 2,
+      "usage_count": 2425,
+      "reduction_score": 2425,
+      "selection_iteration": 190
+    },
+    {
+      "token_info": {
+        "string": "because",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 807
+      },
+      "subsegment_count": 4,
+      "usage_count": 807,
+      "reduction_score": 2421,
+      "selection_iteration": 179
+    },
+    {
+      "token_info": {
+        "string": "result",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 480
+      },
+      "subsegment_count": 6,
+      "usage_count": 480,
+      "reduction_score": 2400,
+      "selection_iteration": 199
+    },
+    {
+      "token_info": {
+        "string": "special",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 480
+      },
+      "subsegment_count": 6,
+      "usage_count": 480,
+      "reduction_score": 2400,
+      "selection_iteration": 275
+    },
+    {
+      "token_info": {
+        "string": "state",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1194
+      },
+      "subsegment_count": 3,
+      "usage_count": 1193,
+      "reduction_score": 2386,
+      "selection_iteration": 196
+    },
+    {
+      "token_info": {
+        "string": "car",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1709
+      },
+      "subsegment_count": 3,
+      "usage_count": 1186,
+      "reduction_score": 2372,
+      "selection_iteration": 183
+    },
+    {
+      "token_info": {
+        "string": "It",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2363
+      },
+      "subsegment_count": 2,
+      "usage_count": 2361,
+      "reduction_score": 2361,
+      "selection_iteration": 182
+    },
+    {
+      "token_info": {
+        "string": "read",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1180
+      },
+      "subsegment_count": 3,
+      "usage_count": 1180,
+      "reduction_score": 2360,
+      "selection_iteration": 248
+    },
+    {
+      "token_info": {
+        "string": "its",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2635
+      },
+      "subsegment_count": 2,
+      "usage_count": 2330,
+      "reduction_score": 2330,
+      "selection_iteration": 186
+    },
+    {
+      "token_info": {
+        "string": "will",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2326
+      },
+      "subsegment_count": 2,
+      "usage_count": 2326,
+      "reduction_score": 2326,
+      "selection_iteration": 187
+    },
+    {
+      "token_info": {
+        "string": "dent",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1721
+      },
+      "subsegment_count": 3,
+      "usage_count": 1161,
+      "reduction_score": 2322,
+      "selection_iteration": 126
+    },
+    {
+      "token_info": {
+        "string": "round",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1147
+      },
+      "subsegment_count": 3,
+      "usage_count": 1147,
+      "reduction_score": 2294,
+      "selection_iteration": 130
+    },
+    {
+      "token_info": {
+        "string": "world",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 762
+      },
+      "subsegment_count": 4,
+      "usage_count": 762,
+      "reduction_score": 2286,
+      "selection_iteration": 192
+    },
+    {
+      "token_info": {
+        "string": "possible",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 456
+      },
+      "subsegment_count": 6,
+      "usage_count": 456,
+      "reduction_score": 2280,
+      "selection_iteration": 193
+    },
+    {
+      "token_info": {
+        "string": "system",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 569
+      },
+      "subsegment_count": 5,
+      "usage_count": 569,
+      "reduction_score": 2276,
+      "selection_iteration": 194
+    },
+    {
+      "token_info": {
+        "string": "change",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 568
+      },
+      "subsegment_count": 5,
+      "usage_count": 568,
+      "reduction_score": 2272,
+      "selection_iteration": 195
+    },
+    {
+      "token_info": {
+        "string": "resident",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 560
+      },
+      "subsegment_count": 5,
+      "usage_count": 560,
+      "reduction_score": 2240,
+      "selection_iteration": 197
+    },
+    {
+      "token_info": {
+        "string": "there",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2261
+      },
+      "subsegment_count": 2,
+      "usage_count": 2188,
+      "reduction_score": 2188,
+      "selection_iteration": 200
+    },
+    {
+      "token_info": {
+        "string": "pen",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2181
+      },
+      "subsegment_count": 2,
+      "usage_count": 2181,
+      "reduction_score": 2181,
+      "selection_iteration": 229
+    },
+    {
+      "token_info": {
+        "string": "just",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1082
+      },
+      "subsegment_count": 3,
+      "usage_count": 1082,
+      "reduction_score": 2164,
+      "selection_iteration": 203
+    },
+    {
+      "token_info": {
+        "string": "ther",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 8169
+      },
+      "subsegment_count": 2,
+      "usage_count": 2150,
+      "reduction_score": 2150,
+      "selection_iteration": 57
+    },
+    {
+      "token_info": {
+        "string": "between",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 715
+      },
+      "subsegment_count": 4,
+      "usage_count": 715,
+      "reduction_score": 2145,
+      "selection_iteration": 202
+    },
+    {
+      "token_info": {
+        "string": "use",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3960
+      },
+      "subsegment_count": 2,
+      "usage_count": 2139,
+      "reduction_score": 2139,
+      "selection_iteration": 114
+    },
+    {
+      "token_info": {
+        "string": "develop",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 710
+      },
+      "subsegment_count": 4,
+      "usage_count": 709,
+      "reduction_score": 2127,
+      "selection_iteration": 208
+    },
+    {
+      "token_info": {
+        "string": "bi",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3414
+      },
+      "subsegment_count": 2,
+      "usage_count": 2122,
+      "reduction_score": 2122,
+      "selection_iteration": 205
+    },
+    {
+      "token_info": {
+        "string": "ass",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3050
+      },
+      "subsegment_count": 2,
+      "usage_count": 2122,
+      "reduction_score": 2122,
+      "selection_iteration": 209
+    },
+    {
+      "token_info": {
+        "string": "them",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2175
+      },
+      "subsegment_count": 2,
+      "usage_count": 2112,
+      "reduction_score": 2112,
+      "selection_iteration": 206
+    },
+    {
+      "token_info": {
+        "string": "sub",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1050
+      },
+      "subsegment_count": 3,
+      "usage_count": 1050,
+      "reduction_score": 2100,
+      "selection_iteration": 211
+    },
+    {
+      "token_info": {
+        "string": "must",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1042
+      },
+      "subsegment_count": 3,
+      "usage_count": 1042,
+      "reduction_score": 2084,
+      "selection_iteration": 212
+    },
+    {
+      "token_info": {
+        "string": "att",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2485
+      },
+      "subsegment_count": 2,
+      "usage_count": 2081,
+      "reduction_score": 2081,
+      "selection_iteration": 214
+    },
+    {
+      "token_info": {
+        "string": "move",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 695
+      },
+      "subsegment_count": 4,
+      "usage_count": 691,
+      "reduction_score": 2073,
+      "selection_iteration": 255
+    },
+    {
+      "token_info": {
+        "string": "elect",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 684
+      },
+      "subsegment_count": 4,
+      "usage_count": 684,
+      "reduction_score": 2052,
+      "selection_iteration": 289
+    },
+    {
+      "token_info": {
+        "string": "make",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1015
+      },
+      "subsegment_count": 3,
+      "usage_count": 1015,
+      "reduction_score": 2030,
+      "selection_iteration": 215
+    },
+    {
+      "token_info": {
+        "string": "certain",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 507
+      },
+      "subsegment_count": 5,
+      "usage_count": 507,
+      "reduction_score": 2028,
+      "selection_iteration": 217
+    },
+    {
+      "token_info": {
+        "string": "my",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2008
+      },
+      "subsegment_count": 2,
+      "usage_count": 2004,
+      "reduction_score": 2004,
+      "selection_iteration": 234
+    },
+    {
+      "token_info": {
+        "string": "old",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2456
+      },
+      "subsegment_count": 2,
+      "usage_count": 2003,
+      "reduction_score": 2003,
+      "selection_iteration": 218
+    },
+    {
+      "token_info": {
+        "string": "full",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 666
+      },
+      "subsegment_count": 4,
+      "usage_count": 666,
+      "reduction_score": 1998,
+      "selection_iteration": 224
+    },
+    {
+      "token_info": {
+        "string": "business",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 399
+      },
+      "subsegment_count": 6,
+      "usage_count": 399,
+      "reduction_score": 1995,
+      "selection_iteration": 225
+    },
+    {
+      "token_info": {
+        "string": "member",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 766
+      },
+      "subsegment_count": 4,
+      "usage_count": 665,
+      "reduction_score": 1995,
+      "selection_iteration": 276
+    },
+    {
+      "token_info": {
+        "string": "direct",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 665
+      },
+      "subsegment_count": 4,
+      "usage_count": 664,
+      "reduction_score": 1992,
+      "selection_iteration": 162
+    },
+    {
+      "token_info": {
+        "string": "difficult",
+        "character_length": 9,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 282
+      },
+      "subsegment_count": 8,
+      "usage_count": 282,
+      "reduction_score": 1974,
+      "selection_iteration": 219
+    },
+    {
+      "token_info": {
+        "string": "go",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4750
+      },
+      "subsegment_count": 2,
+      "usage_count": 1959,
+      "reduction_score": 1959,
+      "selection_iteration": 146
+    },
+    {
+      "token_info": {
+        "string": "row",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1355
+      },
+      "subsegment_count": 3,
+      "usage_count": 978,
+      "reduction_score": 1956,
+      "selection_iteration": 166
+    },
+    {
+      "token_info": {
+        "string": "three",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 651
+      },
+      "subsegment_count": 4,
+      "usage_count": 651,
+      "reduction_score": 1953,
+      "selection_iteration": 220
+    },
+    {
+      "token_info": {
+        "string": "experience",
+        "character_length": 10,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 388
+      },
+      "subsegment_count": 6,
+      "usage_count": 388,
+      "reduction_score": 1940,
+      "selection_iteration": 221
+    },
+    {
+      "token_info": {
+        "string": "ably",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 646
+      },
+      "subsegment_count": 4,
+      "usage_count": 646,
+      "reduction_score": 1938,
+      "selection_iteration": 237
+    },
+    {
+      "token_info": {
+        "string": "place",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 965
+      },
+      "subsegment_count": 3,
+      "usage_count": 964,
+      "reduction_score": 1928,
+      "selection_iteration": 222
+    },
+    {
+      "token_info": {
+        "string": "even",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1926
+      },
+      "subsegment_count": 2,
+      "usage_count": 1925,
+      "reduction_score": 1925,
+      "selection_iteration": 128
+    },
+    {
+      "token_info": {
+        "string": "And",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 980
+      },
+      "subsegment_count": 3,
+      "usage_count": 959,
+      "reduction_score": 1918,
+      "selection_iteration": 223
+    },
+    {
+      "token_info": {
+        "string": "general",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 478
+      },
+      "subsegment_count": 5,
+      "usage_count": 478,
+      "reduction_score": 1912,
+      "selection_iteration": 301
+    },
+    {
+      "token_info": {
+        "string": "before",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 949
+      },
+      "subsegment_count": 3,
+      "usage_count": 949,
+      "reduction_score": 1898,
+      "selection_iteration": 226
+    },
+    {
+      "token_info": {
+        "string": "years",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 949
+      },
+      "subsegment_count": 3,
+      "usage_count": 949,
+      "reduction_score": 1898,
+      "selection_iteration": 227
+    },
+    {
+      "token_info": {
+        "string": "than",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1926
+      },
+      "subsegment_count": 2,
+      "usage_count": 1894,
+      "reduction_score": 1894,
+      "selection_iteration": 228
+    },
+    {
+      "token_info": {
+        "string": "large",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 631
+      },
+      "subsegment_count": 4,
+      "usage_count": 631,
+      "reduction_score": 1893,
+      "selection_iteration": 247
+    },
+    {
+      "token_info": {
+        "string": "ye",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4102
+      },
+      "subsegment_count": 2,
+      "usage_count": 1866,
+      "reduction_score": 1866,
+      "selection_iteration": 239
+    },
+    {
+      "token_info": {
+        "string": "und",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 4757
+      },
+      "subsegment_count": 2,
+      "usage_count": 1855,
+      "reduction_score": 1855,
+      "selection_iteration": 233
+    },
+    {
+      "token_info": {
+        "string": "fin",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1854
+      },
+      "subsegment_count": 2,
+      "usage_count": 1854,
+      "reduction_score": 1854,
+      "selection_iteration": 279
+    },
+    {
+      "token_info": {
+        "string": "live",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 634
+      },
+      "subsegment_count": 4,
+      "usage_count": 610,
+      "reduction_score": 1830,
+      "selection_iteration": 271
+    },
+    {
+      "token_info": {
+        "string": "United",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 456
+      },
+      "subsegment_count": 5,
+      "usage_count": 456,
+      "reduction_score": 1824,
+      "selection_iteration": 235
+    },
+    {
+      "token_info": {
+        "string": "individual",
+        "character_length": 10,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 364
+      },
+      "subsegment_count": 6,
+      "usage_count": 364,
+      "reduction_score": 1820,
+      "selection_iteration": 250
+    },
+    {
+      "token_info": {
+        "string": "while",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 606
+      },
+      "subsegment_count": 4,
+      "usage_count": 606,
+      "reduction_score": 1818,
+      "selection_iteration": 236
+    },
+    {
+      "token_info": {
+        "string": "number",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 606
+      },
+      "subsegment_count": 4,
+      "usage_count": 606,
+      "reduction_score": 1818,
+      "selection_iteration": 242
+    },
+    {
+      "token_info": {
+        "string": "into",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1815
+      },
+      "subsegment_count": 2,
+      "usage_count": 1815,
+      "reduction_score": 1815,
+      "selection_iteration": 238
+    },
+    {
+      "token_info": {
+        "string": "line",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 935
+      },
+      "subsegment_count": 3,
+      "usage_count": 905,
+      "reduction_score": 1810,
+      "selection_iteration": 252
+    },
+    {
+      "token_info": {
+        "string": "room",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 600
+      },
+      "subsegment_count": 4,
+      "usage_count": 600,
+      "reduction_score": 1800,
+      "selection_iteration": 240
+    },
+    {
+      "token_info": {
+        "string": "success",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 300
+      },
+      "subsegment_count": 7,
+      "usage_count": 300,
+      "reduction_score": 1800,
+      "selection_iteration": 253
+    },
+    {
+      "token_info": {
+        "string": "serve",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 590
+      },
+      "subsegment_count": 4,
+      "usage_count": 590,
+      "reduction_score": 1770,
+      "selection_iteration": 241
+    },
+    {
+      "token_info": {
+        "string": "char",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 885
+      },
+      "subsegment_count": 3,
+      "usage_count": 885,
+      "reduction_score": 1770,
+      "selection_iteration": 263
+    },
+    {
+      "token_info": {
+        "string": "part",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2097
+      },
+      "subsegment_count": 2,
+      "usage_count": 1764,
+      "reduction_score": 1764,
+      "selection_iteration": 213
+    },
+    {
+      "token_info": {
+        "string": "new",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1792
+      },
+      "subsegment_count": 2,
+      "usage_count": 1754,
+      "reduction_score": 1754,
+      "selection_iteration": 243
+    },
+    {
+      "token_info": {
+        "string": "good",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 874
+      },
+      "subsegment_count": 3,
+      "usage_count": 872,
+      "reduction_score": 1744,
+      "selection_iteration": 245
+    },
+    {
+      "token_info": {
+        "string": "look",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1059
+      },
+      "subsegment_count": 3,
+      "usage_count": 871,
+      "reduction_score": 1742,
+      "selection_iteration": 246
+    },
+    {
+      "token_info": {
+        "string": "gin",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1799
+      },
+      "subsegment_count": 2,
+      "usage_count": 1713,
+      "reduction_score": 1713,
+      "selection_iteration": 300
+    },
+    {
+      "token_info": {
+        "string": "enough",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 427
+      },
+      "subsegment_count": 5,
+      "usage_count": 427,
+      "reduction_score": 1708,
+      "selection_iteration": 249
+    },
+    {
+      "token_info": {
+        "string": "say",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 853
+      },
+      "subsegment_count": 3,
+      "usage_count": 852,
+      "reduction_score": 1704,
+      "selection_iteration": 251
+    },
+    {
+      "token_info": {
+        "string": "field",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 425
+      },
+      "subsegment_count": 5,
+      "usage_count": 425,
+      "reduction_score": 1700,
+      "selection_iteration": 258
+    },
+    {
+      "token_info": {
+        "string": "last",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 844
+      },
+      "subsegment_count": 3,
+      "usage_count": 844,
+      "reduction_score": 1688,
+      "selection_iteration": 265
+    },
+    {
+      "token_info": {
+        "string": "low",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2346
+      },
+      "subsegment_count": 2,
+      "usage_count": 1669,
+      "reduction_score": 1669,
+      "selection_iteration": 282
+    },
+    {
+      "token_info": {
+        "string": "problem",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 555
+      },
+      "subsegment_count": 4,
+      "usage_count": 555,
+      "reduction_score": 1665,
+      "selection_iteration": 254
+    },
+    {
+      "token_info": {
+        "string": "receive",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 276
+      },
+      "subsegment_count": 7,
+      "usage_count": 276,
+      "reduction_score": 1656,
+      "selection_iteration": 256
+    },
+    {
+      "token_info": {
+        "string": "particular",
+        "character_length": 10,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 328
+      },
+      "subsegment_count": 6,
+      "usage_count": 328,
+      "reduction_score": 1640,
+      "selection_iteration": 259
+    },
+    {
+      "token_info": {
+        "string": "necessary",
+        "character_length": 9,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 234
+      },
+      "subsegment_count": 8,
+      "usage_count": 234,
+      "reduction_score": 1638,
+      "selection_iteration": 260
+    },
+    {
+      "token_info": {
+        "string": "group",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 544
+      },
+      "subsegment_count": 4,
+      "usage_count": 544,
+      "reduction_score": 1632,
+      "selection_iteration": 262
+    },
+    {
+      "token_info": {
+        "string": "point",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 816
+      },
+      "subsegment_count": 3,
+      "usage_count": 814,
+      "reduction_score": 1628,
+      "selection_iteration": 274
+    },
+    {
+      "token_info": {
+        "string": "better",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 405
+      },
+      "subsegment_count": 5,
+      "usage_count": 405,
+      "reduction_score": 1620,
+      "selection_iteration": 264
+    },
+    {
+      "token_info": {
+        "string": "expect",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 401
+      },
+      "subsegment_count": 5,
+      "usage_count": 401,
+      "reduction_score": 1604,
+      "selection_iteration": 277
+    },
+    {
+      "token_info": {
+        "string": "off",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1727
+      },
+      "subsegment_count": 2,
+      "usage_count": 1591,
+      "reduction_score": 1591,
+      "selection_iteration": 266
+    },
+    {
+      "token_info": {
+        "string": "object",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 318
+      },
+      "subsegment_count": 6,
+      "usage_count": 318,
+      "reduction_score": 1590,
+      "selection_iteration": 268
+    },
+    {
+      "token_info": {
+        "string": "little",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 794
+      },
+      "subsegment_count": 3,
+      "usage_count": 794,
+      "reduction_score": 1588,
+      "selection_iteration": 267
+    },
+    {
+      "token_info": {
+        "string": "program",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 529
+      },
+      "subsegment_count": 4,
+      "usage_count": 529,
+      "reduction_score": 1587,
+      "selection_iteration": 269
+    },
+    {
+      "token_info": {
+        "string": "put",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 789
+      },
+      "subsegment_count": 3,
+      "usage_count": 789,
+      "reduction_score": 1578,
+      "selection_iteration": 272
+    },
+    {
+      "token_info": {
+        "string": "too",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1684
+      },
+      "subsegment_count": 2,
+      "usage_count": 1569,
+      "reduction_score": 1569,
+      "selection_iteration": 270
+    },
+    {
+      "token_info": {
+        "string": "those",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 780
+      },
+      "subsegment_count": 3,
+      "usage_count": 780,
+      "reduction_score": 1560,
+      "selection_iteration": 273
+    },
+    {
+      "token_info": {
+        "string": "friend",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 384
+      },
+      "subsegment_count": 5,
+      "usage_count": 384,
+      "reduction_score": 1536,
+      "selection_iteration": 278
+    },
+    {
+      "token_info": {
+        "string": "still",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 765
+      },
+      "subsegment_count": 3,
+      "usage_count": 763,
+      "reduction_score": 1526,
+      "selection_iteration": 286
+    },
+    {
+      "token_info": {
+        "string": "free",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 508
+      },
+      "subsegment_count": 4,
+      "usage_count": 508,
+      "reduction_score": 1524,
+      "selection_iteration": 281
+    },
+    {
+      "token_info": {
+        "string": "complete",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 381
+      },
+      "subsegment_count": 5,
+      "usage_count": 381,
+      "reduction_score": 1524,
+      "selection_iteration": 283
+    },
+    {
+      "token_info": {
+        "string": "mar",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1589
+      },
+      "subsegment_count": 2,
+      "usage_count": 1523,
+      "reduction_score": 1523,
+      "selection_iteration": 280
+    },
+    {
+      "token_info": {
+        "string": "come",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1509
+      },
+      "subsegment_count": 2,
+      "usage_count": 1501,
+      "reduction_score": 1501,
+      "selection_iteration": 284
+    },
+    {
+      "token_info": {
+        "string": "did",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1514
+      },
+      "subsegment_count": 2,
+      "usage_count": 1500,
+      "reduction_score": 1500,
+      "selection_iteration": 285
+    },
+    {
+      "token_info": {
+        "string": "respect",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 250
+      },
+      "subsegment_count": 7,
+      "usage_count": 250,
+      "reduction_score": 1500,
+      "selection_iteration": 292
+    },
+    {
+      "token_info": {
+        "string": "cat",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2349
+      },
+      "subsegment_count": 2,
+      "usage_count": 1500,
+      "reduction_score": 1500,
+      "selection_iteration": 302
+    },
+    {
+      "token_info": {
+        "string": "John",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 496
+      },
+      "subsegment_count": 4,
+      "usage_count": 496,
+      "reduction_score": 1488,
+      "selection_iteration": 287
+    },
+    {
+      "token_info": {
+        "string": "different",
+        "character_length": 9,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 372
+      },
+      "subsegment_count": 5,
+      "usage_count": 372,
+      "reduction_score": 1488,
+      "selection_iteration": 288
+    },
+    {
+      "token_info": {
+        "string": "life",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 740
+      },
+      "subsegment_count": 3,
+      "usage_count": 740,
+      "reduction_score": 1480,
+      "selection_iteration": 293
+    },
+    {
+      "token_info": {
+        "string": "feel",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 493
+      },
+      "subsegment_count": 4,
+      "usage_count": 493,
+      "reduction_score": 1479,
+      "selection_iteration": 291
+    },
+    {
+      "token_info": {
+        "string": "being",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 739
+      },
+      "subsegment_count": 3,
+      "usage_count": 739,
+      "reduction_score": 1478,
+      "selection_iteration": 290
+    },
+    {
+      "token_info": {
+        "string": "form",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2047
+      },
+      "subsegment_count": 2,
+      "usage_count": 1473,
+      "reduction_score": 1473,
+      "selection_iteration": 294
+    },
+    {
+      "token_info": {
+        "string": "State",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 736
+      },
+      "subsegment_count": 3,
+      "usage_count": 736,
+      "reduction_score": 1472,
+      "selection_iteration": 296
+    },
+    {
+      "token_info": {
+        "string": "since",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 490
+      },
+      "subsegment_count": 4,
+      "usage_count": 490,
+      "reduction_score": 1470,
+      "selection_iteration": 295
+    },
+    {
+      "token_info": {
+        "string": "picture",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 244
+      },
+      "subsegment_count": 7,
+      "usage_count": 244,
+      "reduction_score": 1464,
+      "selection_iteration": 299
+    },
+    {
+      "token_info": {
+        "string": "went",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 726
+      },
+      "subsegment_count": 3,
+      "usage_count": 726,
+      "reduction_score": 1452,
+      "selection_iteration": 297
+    },
+    {
+      "token_info": {
+        "string": "see",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2255
+      },
+      "subsegment_count": 2,
+      "usage_count": 1452,
+      "reduction_score": 1452,
+      "selection_iteration": 298
+    }
+  ],
+  "training_corpus": "input/brown_corpus.txt",
+  "tau": 2,
+  "min_viable_score": 396,
+  "construction_iterations": 300,
+  "refinement_swaps": 3,
+  "swapped_out_tokens": [
+    {
+      "token_info": {
+        "string": "ould",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 5674
+      },
+      "subsegment_count": 4,
+      "usage_count": 107,
+      "reduction_score": 321,
+      "selection_iteration": 23
+    },
+    {
+      "token_info": {
+        "string": "down",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1079
+      },
+      "subsegment_count": 2,
+      "usage_count": 1079,
+      "reduction_score": 1079,
+      "selection_iteration": 201
+    },
+    {
+      "token_info": {
+        "string": "government",
+        "character_length": 10,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 355
+      },
+      "subsegment_count": 5,
+      "usage_count": 355,
+      "reduction_score": 1420,
+      "selection_iteration": 300
+    }
+  ],
+  "top_excluded_candidates": [
+    {
+      "token_info": {
+        "string": "government",
+        "character_length": 10,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 355
+      },
+      "subsegment_count": 5,
+      "segmentation_frequency": 355,
+      "replacement_score": 1420
+    },
+    {
+      "token_info": {
+        "string": "des",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2326
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1415,
+      "replacement_score": 1415
+    },
+    {
+      "token_info": {
+        "string": "den",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3412
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1413,
+      "replacement_score": 1413
+    },
+    {
+      "token_info": {
+        "string": "selves",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 349
+      },
+      "subsegment_count": 5,
+      "segmentation_frequency": 349,
+      "replacement_score": 1396
+    },
+    {
+      "token_info": {
+        "string": "reason",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 470
+      },
+      "subsegment_count": 4,
+      "segmentation_frequency": 465,
+      "replacement_score": 1395
+    },
+    {
+      "token_info": {
+        "string": "may",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1388
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1384,
+      "replacement_score": 1384
+    },
+    {
+      "token_info": {
+        "string": "determine",
+        "character_length": 9,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 234
+      },
+      "subsegment_count": 7,
+      "segmentation_frequency": 229,
+      "replacement_score": 1374
+    },
+    {
+      "token_info": {
+        "string": "rap",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 757
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 681,
+      "replacement_score": 1362
+    },
+    {
+      "token_info": {
+        "string": "economic",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 276
+      },
+      "subsegment_count": 6,
+      "segmentation_frequency": 272,
+      "replacement_score": 1360
+    },
+    {
+      "token_info": {
+        "string": "air",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1525
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1358,
+      "replacement_score": 1358
+    },
+    {
+      "token_info": {
+        "string": "duct",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 734
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 677,
+      "replacement_score": 1354
+    },
+    {
+      "token_info": {
+        "string": "themselves",
+        "character_length": 10,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 270
+      },
+      "subsegment_count": 6,
+      "segmentation_frequency": 270,
+      "replacement_score": 1350
+    },
+    {
+      "token_info": {
+        "string": "under",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1372
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1349,
+      "replacement_score": 1349
+    },
+    {
+      "token_info": {
+        "string": "Ma",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2194
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1336,
+      "replacement_score": 1336
+    },
+    {
+      "token_info": {
+        "string": "figure",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 293
+      },
+      "subsegment_count": 6,
+      "segmentation_frequency": 267,
+      "replacement_score": 1335
+    },
+    {
+      "token_info": {
+        "string": "disc",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 782
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 663,
+      "replacement_score": 1326
+    },
+    {
+      "token_info": {
+        "string": "plan",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1093
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 661,
+      "replacement_score": 1322
+    },
+    {
+      "token_info": {
+        "string": "increase",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 402
+      },
+      "subsegment_count": 6,
+      "segmentation_frequency": 262,
+      "replacement_score": 1310
+    },
+    {
+      "token_info": {
+        "string": "far",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 823
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 653,
+      "replacement_score": 1306
+    },
+    {
+      "token_info": {
+        "string": "evidence",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 217
+      },
+      "subsegment_count": 7,
+      "segmentation_frequency": 217,
+      "replacement_score": 1302
+    },
+    {
+      "token_info": {
+        "string": "until",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 433
+      },
+      "subsegment_count": 4,
+      "segmentation_frequency": 433,
+      "replacement_score": 1299
+    },
+    {
+      "token_info": {
+        "string": "New",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 658
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 649,
+      "replacement_score": 1298
+    },
+    {
+      "token_info": {
+        "string": "family",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 324
+      },
+      "subsegment_count": 5,
+      "segmentation_frequency": 324,
+      "replacement_score": 1296
+    },
+    {
+      "token_info": {
+        "string": "home",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 651
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 646,
+      "replacement_score": 1292
+    },
+    {
+      "token_info": {
+        "string": "nation",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1309
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 640,
+      "replacement_score": 1280
+    },
+    {
+      "token_info": {
+        "string": "You",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 738
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 638,
+      "replacement_score": 1276
+    },
+    {
+      "token_info": {
+        "string": "sing",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1712
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 636,
+      "replacement_score": 1272
+    },
+    {
+      "token_info": {
+        "string": "provide",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 427
+      },
+      "subsegment_count": 4,
+      "segmentation_frequency": 423,
+      "replacement_score": 1269
+    },
+    {
+      "token_info": {
+        "string": "value",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 421
+      },
+      "subsegment_count": 4,
+      "segmentation_frequency": 421,
+      "replacement_score": 1263
+    },
+    {
+      "token_info": {
+        "string": "national",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 450
+      },
+      "subsegment_count": 4,
+      "segmentation_frequency": 419,
+      "replacement_score": 1257
+    },
+    {
+      "token_info": {
+        "string": "early",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 625
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 625,
+      "replacement_score": 1250
+    },
+    {
+      "token_info": {
+        "string": "house",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 641
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 624,
+      "replacement_score": 1248
+    },
+    {
+      "token_info": {
+        "string": "quest",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 622
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 622,
+      "replacement_score": 1244
+    },
+    {
+      "token_info": {
+        "string": "get",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1556
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1243,
+      "replacement_score": 1243
+    },
+    {
+      "token_info": {
+        "string": "these",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1233
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1233,
+      "replacement_score": 1233
+    },
+    {
+      "token_info": {
+        "string": "recognize",
+        "character_length": 9,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 154
+      },
+      "subsegment_count": 9,
+      "segmentation_frequency": 154,
+      "replacement_score": 1232
+    },
+    {
+      "token_info": {
+        "string": "found",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 662
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 615,
+      "replacement_score": 1230
+    },
+    {
+      "token_info": {
+        "string": "social",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 426
+      },
+      "subsegment_count": 4,
+      "segmentation_frequency": 409,
+      "replacement_score": 1227
+    },
+    {
+      "token_info": {
+        "string": "accept",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 266
+      },
+      "subsegment_count": 6,
+      "segmentation_frequency": 245,
+      "replacement_score": 1225
+    },
+    {
+      "token_info": {
+        "string": "rate",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1576
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1225,
+      "replacement_score": 1225
+    },
+    {
+      "token_info": {
+        "string": "building",
+        "character_length": 8,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 244
+      },
+      "subsegment_count": 6,
+      "segmentation_frequency": 244,
+      "replacement_score": 1220
+    },
+    {
+      "token_info": {
+        "string": "sit",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2298
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1213,
+      "replacement_score": 1213
+    },
+    {
+      "token_info": {
+        "string": "view",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 468
+      },
+      "subsegment_count": 4,
+      "segmentation_frequency": 403,
+      "replacement_score": 1209
+    },
+    {
+      "token_info": {
+        "string": "technique",
+        "character_length": 9,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 151
+      },
+      "subsegment_count": 9,
+      "segmentation_frequency": 151,
+      "replacement_score": 1208
+    },
+    {
+      "token_info": {
+        "string": "church",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 321
+      },
+      "subsegment_count": 6,
+      "segmentation_frequency": 241,
+      "replacement_score": 1205
+    },
+    {
+      "token_info": {
+        "string": "difference",
+        "character_length": 10,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 241
+      },
+      "subsegment_count": 6,
+      "segmentation_frequency": 241,
+      "replacement_score": 1205
+    },
+    {
+      "token_info": {
+        "string": "asked",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 400
+      },
+      "subsegment_count": 4,
+      "segmentation_frequency": 400,
+      "replacement_score": 1200
+    },
+    {
+      "token_info": {
+        "string": "road",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 629
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 600,
+      "replacement_score": 1200
+    },
+    {
+      "token_info": {
+        "string": "strong",
+        "character_length": 6,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 299
+      },
+      "subsegment_count": 5,
+      "segmentation_frequency": 299,
+      "replacement_score": 1196
+    },
+    {
+      "token_info": {
+        "string": "Washington",
+        "character_length": 10,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 199
+      },
+      "subsegment_count": 7,
+      "segmentation_frequency": 199,
+      "replacement_score": 1194
+    },
+    {
+      "token_info": {
+        "string": "When",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 594
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 594,
+      "replacement_score": 1188
+    },
+    {
+      "token_info": {
+        "string": "graph",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 343
+      },
+      "subsegment_count": 5,
+      "segmentation_frequency": 296,
+      "replacement_score": 1184
+    },
+    {
+      "token_info": {
+        "string": "cross",
+        "character_length": 5,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 446
+      },
+      "subsegment_count": 4,
+      "segmentation_frequency": 393,
+      "replacement_score": 1179
+    },
+    {
+      "token_info": {
+        "string": "real",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 959
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 588,
+      "replacement_score": 1176
+    },
+    {
+      "token_info": {
+        "string": "hop",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 602
+      },
+      "subsegment_count": 3,
+      "segmentation_frequency": 588,
+      "replacement_score": 1176
+    },
+    {
+      "token_info": {
+        "string": "This",
+        "character_length": 4,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 1175
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1175,
+      "replacement_score": 1175
+    },
+    {
+      "token_info": {
+        "string": "now",
+        "character_length": 3,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2520
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1175,
+      "replacement_score": 1175
+    },
+    {
+      "token_info": {
+        "string": "logical",
+        "character_length": 7,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 314
+      },
+      "subsegment_count": 5,
+      "segmentation_frequency": 292,
+      "replacement_score": 1168
+    },
+    {
+      "token_info": {
+        "string": "ys",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 3299
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1167,
+      "replacement_score": 1167
+    },
+    {
+      "token_info": {
+        "string": "af",
+        "character_length": 2,
+        "token_type": "FULL_WORD",
+        "corpus_frequency": 2247
+      },
+      "subsegment_count": 2,
+      "segmentation_frequency": 1167,
+      "replacement_score": 1167
+    }
+  ]
+}
